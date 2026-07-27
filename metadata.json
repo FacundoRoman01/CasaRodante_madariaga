@@ -1,0 +1,6 @@
+{
+  "name": "Rodantes Madariaga",
+  "description": "Catálogo modular de casillas rodantes y food trucks con integración analítica para GTM, GA4 y Meta Pixel",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
