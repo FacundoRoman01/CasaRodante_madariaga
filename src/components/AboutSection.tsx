@@ -1,161 +1,192 @@
 import React from 'react';
 import { WHATSAPP_NUMBER } from '../data/mockData';
-import { pushToDataLayer } from '../utils/analytics';
 
 export const AboutSection: React.FC = () => {
-  const handleMapClick = () => {
-    pushToDataLayer('click_map', {
-      location: 'about_section'
-    });
-  };
-
-  const handleVisitClick = () => {
-    pushToDataLayer('generate_lead', {
-      method: 'whatsapp',
-      location: 'about_section_visit'
-    });
-  };
+  const mapQuery = encodeURIComponent('General Juan Madariaga, Buenos Aires, Argentina');
+  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    'Hola! Quisiera coordinar una visita al taller en General Madariaga.'
+  )}`;
 
   return (
-    <section className="bg-[#FDFCF8] border-y border-[#ECEAE2] py-24 px-4 md:px-8 relative overflow-hidden font-['Nunito_Sans']">
-      
-      {/* Fondo con coordenadas y líneas sutiles */}
-      <div className="absolute inset-0 pointer-events-none opacity-40 flex justify-between items-center px-10">
-        <span className="font-mono text-[10px] tracking-widest text-[#A79A86] uppercase">
-          37°00' S - 57°08' W
+    <section className="bg-[#FAF9F5] text-[#17130D] py-20 px-4 md:px-8 relative overflow-hidden border-y border-[#E8E5DC]">
+      {/* Decorative top vector graphic elements (Mountains, Sun, Trees, Coordinates) */}
+      <div className="aria-hidden pointer-events-none absolute inset-0 opacity-25">
+        <svg
+          className="w-full h-full"
+          viewBox="0 0 1200 800"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMin slice"
+        >
+          {/* Sun arc */}
+          <circle cx="160" cy="110" r="70" fill="#EADCC2" opacity="0.6" />
+          <circle cx="160" cy="540" r="90" fill="#EADCC2" opacity="0.6" />
+
+          {/* Tree silhouettes */}
+          <path d="M260 110 L270 135 H250 Z M260 125 L272 150 H248 Z M260 140 L275 170 H245 Z" fill="#C5BAA8" />
+          <path d="M300 120 L308 140 H292 Z M300 132 L310 152 H290 Z M300 145 L312 168 H288 Z" fill="#D3C7B5" />
+          <path d="M980 120 L988 140 H972 Z M980 132 L990 152 H970 Z M980 145 L992 168 H968 Z" fill="#D3C7B5" />
+          <path d="M1020 100 L1030 125 H1010 Z M1020 115 L1032 140 H1008 Z M1020 130 L1035 160 H1005 Z" fill="#C5BAA8" />
+          <path d="M1060 110 L1068 130 H1052 Z M1060 122 L1070 142 H1050 Z" fill="#D3C7B5" />
+
+          <path d="M40 550 L48 570 H32 Z M40 562 L50 582 H30 Z" fill="#D3C7B5" />
+          <path d="M70 530 L80 555 H60 Z M70 545 L82 570 H58 Z" fill="#C5BAA8" />
+
+          {/* Wave/Road landscape lines */}
+          <path d="M0 200 C 300 160, 600 240, 1200 190" stroke="#E2D7C3" strokeWidth="1.5" />
+          <path d="M0 240 C 400 210, 800 260, 1200 220" stroke="#ECE3D3" strokeWidth="1" />
+          <path d="M0 580 C 400 540, 700 610, 1200 560" stroke="#E2D7C3" strokeWidth="1.5" />
+          <path d="M0 620 C 300 590, 800 630, 1200 600" stroke="#ECE3D3" strokeWidth="1" />
+        </svg>
+
+        {/* <span className="absolute top-44 right-12 font-mono text-[11px] tracking-[0.25em] text-[#B0A593]">
+          37°00' S · 57°08' W
         </span>
+        <span className="absolute bottom-64 right-16 font-mono text-[11px] tracking-[0.25em] text-[#B0A593]">
+          37°00' S · 57°08' W
+        </span> */}
       </div>
 
-      <div className="max-w-7xl mx-auto space-y-32 relative z-10">
-        
-        {/* =========================================
-            PARTE 1: MANIFIESTO E HISTORIA (Mantenido)
-            ========================================= */}
-        <div className="space-y-20">
-          {/* Título Gran Manifiesto Centrado */}
-          <div className="text-center max-w-4xl mx-auto">
-            <h2 className="font-['Bricolage_Grotesque'] font-black text-4xl md:text-6xl uppercase tracking-tight text-[#17130D] leading-[0.95]">
-              LA RUTA EMPIEZA DONDE <br />
-              TERMINA LA RUTINA.
-            </h2>
-          </div>
+      <div className="relative z-10 max-w-6xl mx-auto space-y-20">
+        {/* Top Centered Statement */}
+        <div className="text-center pt-4 pb-8 max-w-4xl mx-auto">
+          <h2 className="font-['Bricolage_Grotesque'] font-black text-4xl sm:text-6xl md:text-7xl uppercase tracking-tight text-[#17130D] leading-[0.98]">
+            LA RUTA EMPIEZA DONDE TERMINA LA RUTINA.
+          </h2>
+        </div>
 
-          {/* Grid de Contenido Principal */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
-            {/* Columna Izquierda: Texto e Historia (5 Cols) */}
-            <div className="lg:col-span-5 space-y-6">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#C2661C] font-bold mb-3">
-                  NUESTRA HISTORIA
-                </p>
-                <h3 className="font-['Bricolage_Grotesque'] font-black text-3xl md:text-5xl uppercase text-[#17130D] leading-[0.95]">
-                  EMPEZÓ CON UN <br />
-                  CHASIS Y UNAS <br />
-                  GANAS DE ANDAR
-                </h3>
-              </div>
+        {/* History Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          {/* Left Text */}
+          <div className="lg:col-span-6 space-y-6">
+            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#C97F1E] font-bold block">
+              NUESTRA HISTORIA
+            </span>
+            <h3 className="font-['Bricolage_Grotesque'] font-black text-3xl sm:text-5xl uppercase tracking-tight text-[#17130D] leading-[0.98]">
+              EMPEZÓ CON UN CHASIS Y UNAS GANAS DE ANDAR
+            </h3>
 
-              <p className="text-[#4A443B] text-base md:text-lg leading-relaxed pt-2">
+            <div className="space-y-4 text-[#3A3328] text-base leading-relaxed pt-2 font-normal">
+              <p>
                 Esto arrancó en un galpón de General Madariaga, soldando de noche después del laburo. La primera rodante la hicimos para nosotros, para escaparnos a la costa un fin de semana. Los vecinos la vieron y quisieron la suya.
               </p>
-              
-              <p className="text-[#4A443B] text-base md:text-lg leading-relaxed">
-                Nunca dejamos de fabricar como al principio: a mano, con paciencia y probando cada unidad en la ruta antes de entregarla.
-              </p>
+            </div>
+          </div>
 
-              {/* Métrica de Garantía / Años */}
-              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#ECEAE2] text-center">
-                <div>
-                  <p className="font-mono text-3xl md:text-4xl font-black text-[#C2661C]">+18</p>
-                  <p className="text-[10px] md:text-xs font-mono uppercase text-[#A79A86] font-bold mt-1">Años en ruta</p>
+          {/* Right Image */}
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-[#E8E5DC] group bg-[#18140E]">
+              <img
+                src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200&q=80&auto=format&fit=crop"
+                alt="Tent camper in the woods"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              {/* Optional badge */}
+              <div className="absolute bottom-4 right-4 bg-black/80 backdrop-blur-md rounded-2xl p-2 border border-white/20 shadow-xl flex items-center gap-2 text-white">
+                <div className="w-8 h-8 rounded-full bg-[#F0A845] flex items-center justify-center font-black text-xs text-[#14100A]">
+                  RM
                 </div>
-                <div>
-                  <p className="font-mono text-3xl md:text-4xl font-black text-[#C2661C]">+430</p>
-                  <p className="text-[10px] md:text-xs font-mono uppercase text-[#A79A86] font-bold mt-1">Unidades</p>
-                </div>
-                <div>
-                  <p className="font-mono text-3xl md:text-4xl font-black text-[#C2661C]">100%</p>
-                  <p className="text-[10px] md:text-xs font-mono uppercase text-[#A79A86] font-bold mt-1">Garantía</p>
+                <div className="pr-2">
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#F0A845]">
+                    RODANTES MADARIAGA
+                  </p>
+                  <p className="text-[9px] text-gray-300">Taller Artesanal</p>
                 </div>
               </div>
             </div>
-
-            {/* Columna Derecha: Imagen Principal (7 Cols) */}
-            <div className="lg:col-span-7">
-              <div className="relative aspect-[4/3] rounded-[2.5rem] overflow-hidden shadow-xl border border-[#ECEAE2] bg-[#EFEEE9]">
-                <img
-                  src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200&q=80"
-                  alt="Taller y aventura Rodantes Madariaga"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-            </div>
-
           </div>
         </div>
 
-        {/* =========================================
-            PARTE 2: TARJETA DE UBICACIÓN (NUEVO)
-            ========================================= */}
-        <div className="bg-white rounded-[2.5rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[#ECEAE2] overflow-hidden flex flex-col md:flex-row">
-          
-          {/* Bloque Izquierdo: Info (50%) */}
-          <div className="w-full md:w-1/2 p-10 md:p-16 lg:p-20 flex flex-col justify-center">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#C2661C] font-bold mb-4">
-              VENÍ A CONOCERNOS
-            </p>
-            <h3 className="font-['Bricolage_Grotesque'] font-black text-5xl md:text-6xl uppercase text-[#17130D] leading-[0.95] mb-6">
-              GENERAL <br />
-              MADARIAGA
-            </h3>
-            <p className="text-[#4A443B] text-lg leading-relaxed mb-10 max-w-md">
-              Estamos en el corazón de la costa bonaerense. Te recibimos en el taller, te mostramos cada unidad y te tomás el tiempo que quieras.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a 
-                href="https://maps.app.goo.gl/t9v3Jqj6M1Xv5B8x7" // Reemplazar con el link real de Google Maps de la empresa
+        {/* Metrics Row with faint mountain silhouettes background */}
+        <div className="relative pt-10 pb-6 border-t border-[#ECE7DA]">
+          {/* Mountain Silhouettes */}
+          <div className="aria-hidden pointer-events-none absolute left-0 right-0 bottom-0 h-24 opacity-15 overflow-hidden">
+            <svg viewBox="0 0 1200 120" className="w-full h-full fill-[#A89B85]" preserveAspectRatio="none">
+              <polygon points="0,120 120,40 240,120 380,20 520,120 700,30 880,120 1040,10 1200,120" />
+            </svg>
+          </div>
+
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+            <div>
+              <p className="font-mono text-5xl sm:text-6xl font-extrabold text-[#C97F1E] tracking-tight">
+                +18
+              </p>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8A8175] font-bold mt-2">
+                AÑOS EN LA RUTA
+              </p>
+            </div>
+
+            <div>
+              <p className="font-mono text-5xl sm:text-6xl font-extrabold text-[#C97F1E] tracking-tight">
+                +430
+              </p>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8A8175] font-bold mt-2">
+                UNIDADES ENTREGADAS
+              </p>
+            </div>
+
+            <div>
+              <p className="font-mono text-5xl sm:text-6xl font-extrabold text-[#C97F1E] tracking-tight">
+                100%
+              </p>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8A8175] font-bold mt-2">
+                PROBADAS EN RUTA
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Location / Visit Us Section Card */}
+        <div className="bg-white border border-[#E8E5DC] rounded-3xl overflow-hidden shadow-xl max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+          {/* Left info panel */}
+          <div className="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-between space-y-6">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#C97F1E] font-bold block mb-2">
+                VENÍ A CONOCERNOS
+              </span>
+              <h3 className="font-['Bricolage_Grotesque'] font-black text-3xl sm:text-5xl uppercase tracking-tight text-[#17130D] leading-tight mb-4">
+                GENERAL MADARIAGA
+              </h3>
+              <p className="text-[#4A4337] text-sm sm:text-base leading-relaxed font-light">
+                Estamos en el corazón de la costa bonaerense. Te recibimos en el taller, te mostramos cada unidad y te tomás el tiempo que quieras.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-4">
+              <a
+                href={googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={handleMapClick}
-                className="inline-flex items-center justify-center gap-2 bg-[#5B7163] hover:bg-[#4a5c51] text-white font-bold text-base px-8 py-4 rounded-full transition-all shadow-md"
+                className="inline-flex items-center gap-2 bg-[#556358] hover:bg-[#445047] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition-all duration-300 shadow-md"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                Abrir en Google Maps
+                <span>📍</span>
+                <span>Abrir en Google Maps</span>
               </a>
-              <a 
-                href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hola,%20quisiera%20coordinar%20una%20visita%20al%20taller`}
+
+              <a
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={handleVisitClick}
-                className="inline-flex items-center justify-center gap-2 bg-[#10C853] hover:bg-[#0ea545] text-[#17130D] font-bold text-base px-8 py-4 rounded-full transition-all shadow-md"
+                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20BD5A] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition-all duration-300 shadow-md"
               >
-                <span className="w-2 h-2 rounded-full bg-[#17130D]"></span>
-                Coordinar una visita
+                <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                <span>Coordinar una visita</span>
               </a>
             </div>
           </div>
 
-          {/* Bloque Derecho: Mapa (50%) */}
-          <div className="w-full md:w-1/2 min-h-[400px] md:min-h-full bg-gray-200">
-             {/* El iframe de Google Maps. 
-                 Asegúrate de cambiar 'src' por el embed link real de Rodantes Madariaga */}
-             <iframe
-              title="Ubicación Rodantes Madariaga"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d102072.77587823522!2d-57.21731674483751!3d-36.99479367500589!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959b85c15af55269%3A0xb35a0ccf6b2158f9!2sGral.%20Juan%20Madariaga%2C%20Provincia%20de%20Buenos%20Aires!5e0!3m2!1ses-419!2sar!4v1700000000000!5m2!1ses-419!2sar"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen={false}
+          {/* Right Map Embed */}
+          <div className="lg:col-span-6 min-h-[280px] lg:min-h-[360px] relative bg-[#E5E3DD]">
+            <iframe
+              title="Ubicación Taller General Madariaga"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d25530.158309193165!2d-57.153722!3d-37.00032!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959c252ef0e01297%3A0xbcae03507119e7ff!2sGeneral%20Juan%20Madariaga%2C%20Provincia%20de%20Buenos%20Aires!5e0!3m2!1ses!2sar!4v1710000000000!5m2!1ses!2sar"
+              className="w-full h-full border-0 absolute inset-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="w-full h-full min-h-[400px]"
-            ></iframe>
+            />
           </div>
-          
         </div>
-
       </div>
     </section>
   );

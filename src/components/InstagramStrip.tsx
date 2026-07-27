@@ -22,7 +22,7 @@ export const InstagramStrip: React.FC = () => {
       id: 4,
       image: 'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=600&q=80&auto=format&fit=crop',
       alt: 'Atardecer en la ruta',
-      hasIcon: true,
+      hasIcon: false,
     },
     {
       id: 5,
