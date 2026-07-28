@@ -31,6 +31,9 @@ export interface Product {
   badge?: string;
   badgeBg?: string;
   badgeColor?: string;
+  highlights?: { icon: string; text: string }[];
+  equipment?: { icon: string; label: string }[];
+  youtubeVideoId?: string;
 }
 
 export interface FilterState {

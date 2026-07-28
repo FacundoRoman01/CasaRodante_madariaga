@@ -1,3 +1,4 @@
+// src/pages/ProductDetail.tsx
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { PRODUCTS, WHATSAPP_NUMBER } from '../data/mockData';
@@ -53,8 +54,9 @@ export const ProductDetail: React.FC = () => {
     );
   }
 
+  // Ahora filtra para que los relacionados sean del mismo tipo (ej: si mirás foodtruck, muestra foodtrucks)
   const relatedProducts = PRODUCTS.filter(
-    (p) => p.id !== product.id
+    (p) => p.id !== product.id && p.type === product.type
   ).slice(0, 4);
 
   return (
@@ -69,9 +71,9 @@ export const ProductDetail: React.FC = () => {
         </button>
       </div>
 
-      {/* Main Grid: Gallery + Hero Info (Image 1 reference) */}
+      {/* Main Grid: Gallery + Hero Info */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-20">
-        {/* Left: Main Image Gallery Card with Vertical Thumbnails inside (7 Cols) */}
+        {/* Left: Main Image Gallery Card with Vertical Thumbnails */}
         <div className="lg:col-span-7">
           <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-[#18140E] border border-[#E6E3DB] shadow-lg group">
             <img
@@ -81,7 +83,7 @@ export const ProductDetail: React.FC = () => {
               onClick={() => setLightboxOpen(true)}
             />
 
-            {/* Vertical Stacked Thumbnails on the LEFT edge inside main photo */}
+            {/* Vertical Stacked Thumbnails */}
             <div className="absolute top-4 left-4 z-20 flex flex-col gap-2.5">
               {product.images.map((img, idx) => (
                 <button
@@ -108,7 +110,7 @@ export const ProductDetail: React.FC = () => {
           </div>
         </div>
 
-        {/* Right: Info & Specs (5 Cols) */}
+        {/* Right: Info & Specs */}
         <div className="lg:col-span-5 space-y-6">
           <div>
             <span className="inline-block bg-[#F0A845] text-[#14100A] font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider mb-3 shadow-sm">
@@ -131,7 +133,7 @@ export const ProductDetail: React.FC = () => {
 
           {/* Key Specs Row */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 py-2">
-            {product.specGrid.slice(0, 4).map((spec, i) => {
+            {product.specGrid?.slice(0, 4).map((spec, i) => {
               const icons = ['📐', '↔️', '👥', '🚘'];
               return (
                 <div key={i} className="bg-[#FAF9F5] border border-[#ECEAE2] p-3 rounded-2xl flex flex-col justify-center items-center text-center">
@@ -147,100 +149,83 @@ export const ProductDetail: React.FC = () => {
             })}
           </div>
 
-          {/* Highlights Box */}
-          <div className="bg-[#FAF9F5] border border-[#ECEAE2] rounded-2xl p-4 space-y-2 text-xs text-[#524B3F] font-semibold">
-            <div className="flex items-center gap-2">
-              <span className="text-[#F0A845]">⭐</span>
-              <span>Modelo más elegido por las familias</span>
+          {/* DINÁMICO: Highlights Box */}
+          {product.highlights && product.highlights.length > 0 && (
+            <div className="bg-[#FAF9F5] border border-[#ECEAE2] rounded-2xl p-4 space-y-2 text-xs text-[#524B3F] font-semibold">
+              {product.highlights.map((highlight, index) => (
+                <div key={index} className="flex items-center gap-2">
+                  <span className="text-[#F0A845]">{highlight.icon}</span>
+                  <span>{highlight.text}</span>
+                </div>
+              ))}
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#F0A845]">🛡️</span>
-              <span>Construcción robusta para todo destino</span>
-            </div>
-          </div>
+          )}
         </div>
       </div>
 
-      {/* Video Section: "Descubrí tu próximo hogar sobre ruedas" (Image 2 reference) */}
-      <section className="my-24">
-        <div className="text-center mb-8">
-          <h2 className="font-['Bricolage_Grotesque'] font-black text-2xl sm:text-4xl text-[#17130D] uppercase tracking-tight mb-2">
-            Descubrí tu próximo hogar sobre ruedas
-          </h2>
-          <p className="text-[#8A8175] text-sm sm:text-base font-light">
-            Mirá el recorrido completo por dentro de esta casilla.
-          </p>
-        </div>
+      {/* DINÁMICO: Video Section (Solo se muestra si hay un youtubeVideoId) */}
+      {product.youtubeVideoId && (
+        <section className="my-24">
+          <div className="text-center mb-8">
+            <h2 className="font-['Bricolage_Grotesque'] font-black text-2xl sm:text-4xl text-[#17130D] uppercase tracking-tight mb-2">
+              Descubrí tu próximo hogar sobre ruedas
+            </h2>
+            <p className="text-[#8A8175] text-sm sm:text-base font-light">
+              Mirá el recorrido completo por dentro de esta unidad.
+            </p>
+          </div>
 
-        <div className="relative aspect-[16/9] sm:aspect-[21/9] rounded-3xl overflow-hidden shadow-2xl bg-[#120F0A] border border-[#332C20] group cursor-pointer max-w-5xl mx-auto flex flex-col items-center justify-center">
-          <img
-            src={product.images[1] || product.images[0]}
-            alt=""
-            className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-700"
-          />
-          <div className="absolute inset-0 bg-black/40" />
-
-          {/* Play Button */}
-          <div className="relative z-10 flex flex-col items-center text-center p-6">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F0A845] text-[#14100A] shadow-2xl flex items-center justify-center group-hover:scale-110 transition-transform mb-3 pl-1">
-              <svg className="w-8 h-8 fill-current" viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z" />
-              </svg>
+          <div className="relative w-full max-w-5xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-[#E6E3DB] bg-[#120F0A]">
+            <div className="relative pb-[56.25%] h-0">
+              <iframe
+                src={`https://www.youtube.com/embed/${product.youtubeVideoId}?rel=0&modestbranding=1`}
+                title={`Video de ${product.name}`}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="absolute top-0 left-0 w-full h-full"
+              ></iframe>
             </div>
-            <span className="font-mono text-xs text-[#F0A845] font-bold tracking-[0.2em] uppercase">
-              ESPACIO PARA VIDEO
+          </div>
+        </section>
+      )}
+
+      {/* DINÁMICO: Included Equipment Section */}
+      {product.equipment && product.equipment.length > 0 && (
+        <section className="my-24">
+          <div className="mb-8">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#C97F1E] font-bold mb-1 block">
+              EQUIPAMIENTO
             </span>
+            <h2 className="font-['Bricolage_Grotesque'] font-black text-3xl sm:text-5xl uppercase text-[#17130D] mb-2 tracking-tight">
+              TODO LO QUE TRAE, DE UN VISTAZO
+            </h2>
+            <p className="text-[#8A8175] text-sm sm:text-base font-light">
+              Mientras bajás, se despliega todo lo que incluye esta unidad.
+            </p>
           </div>
-        </div>
-      </section>
 
-      {/* Included Equipment Section: "TODO LO QUE TRAE, DE UN VISTAZO" (Image 3 reference) */}
-      <section className="my-24">
-        <div className="mb-8">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#C97F1E] font-bold mb-1 block">
-            EQUIPAMIENTO
-          </span>
-          <h2 className="font-['Bricolage_Grotesque'] font-black text-3xl sm:text-5xl uppercase text-[#17130D] mb-2 tracking-tight">
-            TODO LO QUE TRAE, DE UN VISTAZO
-          </h2>
-          <p className="text-[#8A8175] text-sm sm:text-base font-light">
-            Mientras bajás, se despliega todo lo que incluye esta unidad.
-          </p>
-        </div>
+          <div className="bg-[#18140E] border border-[#2B251B] rounded-3xl p-6 sm:p-12 text-[#F5EBD8] shadow-2xl relative overflow-hidden max-w-5xl mx-auto">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#F0A845] font-bold mb-8 block">
+              EQUIPAMIENTO INCLUIDO
+            </span>
 
-        <div className="bg-[#18140E] border border-[#2B251B] rounded-3xl p-6 sm:p-12 text-[#F5EBD8] shadow-2xl relative overflow-hidden max-w-5xl mx-auto">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#F0A845] font-bold mb-8 block">
-            EQUIPAMIENTO INCLUIDO
-          </span>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-12">
-            {[
-              { icon: '🛏️', label: 'Cama fija' },
-              { icon: '🛁', label: 'Baño completo' },
-              { icon: '🍳', label: 'Cocina equipada' },
-              { icon: '🧊', label: 'Heladera' },
-              { icon: '🔥', label: 'Anafe a gas' },
-              { icon: '🚰', label: 'Tanque de agua' },
-              { icon: '⚡', label: 'Instalación eléctrica' },
-              { icon: '🪟', label: 'Ventanas con mosquitero' },
-              { icon: '💡', label: 'Iluminación LED' },
-              { icon: '📦', label: 'Espacios de guardado' },
-              { icon: '🚚', label: 'Chasis reforzado' },
-            ].map((item, index) => (
-              <div key={index} className="flex items-center gap-4 pb-4 border-b border-[#2C251A]">
-                <div className="w-10 h-10 rounded-xl bg-[#261F16] border border-[#3A3022] text-[#F0A845] flex items-center justify-center text-lg flex-shrink-0">
-                  {item.icon}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-12">
+              {product.equipment.map((item, index) => (
+                <div key={index} className="flex items-center gap-4 pb-4 border-b border-[#2C251A]">
+                  <div className="w-10 h-10 rounded-xl bg-[#261F16] border border-[#3A3022] text-[#F0A845] flex items-center justify-center text-lg flex-shrink-0">
+                    {item.icon}
+                  </div>
+                  <span className="font-['Bricolage_Grotesque'] font-bold text-lg text-[#F5EBD8]">
+                    {item.label}
+                  </span>
                 </div>
-                <span className="font-['Bricolage_Grotesque'] font-bold text-lg text-[#F5EBD8]">
-                  {item.label}
-                </span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Final Contact & WhatsApp CTA Section: "¿TE LA IMAGINÁS EN TU PRÓXIMA SALIDA?" (Image 4 reference) */}
+      {/* Final Contact & WhatsApp CTA Section */}
       <section className="relative bg-[#0C0A06] text-white py-24 px-4 my-24 -mx-4 md:-mx-8 overflow-hidden border-t border-[#1F1B12]">
         {/* Background image & gradient overlay */}
         <div className="absolute inset-0 pointer-events-none opacity-25 mix-blend-luminosity">
@@ -294,7 +279,7 @@ export const ProductDetail: React.FC = () => {
         </div>
       </section>
 
-      {/* Related Products: "OTROS MODELOS QUE TE PUEDEN GUSTAR" (Image 5 reference) */}
+      {/* Related Products */}
       {relatedProducts.length > 0 && (
         <section className="pt-8">
           <h2 className="font-['Bricolage_Grotesque'] font-black text-2xl sm:text-4xl uppercase text-[#17130D] mb-8 tracking-tight">

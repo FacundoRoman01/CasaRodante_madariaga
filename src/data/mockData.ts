@@ -1,6 +1,7 @@
+
 import { Product } from '../types';
 
-export const WHATSAPP_NUMBER = '5492267554433'; // Número Oficial de Rodantes Madariaga
+export const WHATSAPP_NUMBER = '5492267554433'; 
 
 export const PRODUCTS: Product[] = [
   {
@@ -32,6 +33,19 @@ export const PRODUCTS: Product[] = [
       'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200&q=80&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1200&q=80&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=80&auto=format&fit=crop'
+    ],
+    youtubeVideoId: 'L_jWHffIx5E', // Reemplazar por el ID real de YouTube
+    highlights: [
+      { icon: '⭐', text: 'El modelo más elegido por las familias' },
+      { icon: '🛡️', text: 'Chasis reforzado doble eje para ruta' }
+    ],
+    equipment: [
+      { icon: '🛏️', label: 'Cama matrimonial + 2 literas' },
+      { icon: '🛁', label: 'Baño completo con ducha' },
+      { icon: '🍳', label: 'Cocina con anafe de 2 hornallas' },
+      { icon: '🧊', label: 'Heladera trial' },
+      { icon: '⚡', label: 'Instalación 220v y 12v' },
+      { icon: '🪟', label: 'Ventanas levadizas con mosquitero' }
     ]
   },
   {
@@ -63,6 +77,17 @@ export const PRODUCTS: Product[] = [
       'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=1200&q=80&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=80&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=80&auto=format&fit=crop'
+    ],
+    youtubeVideoId: 'L_jWHffIx5E',
+    highlights: [
+      { icon: '🍃', text: 'Súper liviana, ideal para vehículos chicos' },
+      { icon: '⚡', text: 'Lista para enganchar y salir' }
+    ],
+    equipment: [
+      { icon: '🛏️', label: 'Cama matrimonial fija' },
+      { icon: '🍳', label: 'Kitchenette integrada' },
+      { icon: '🚽', label: 'Baño químico' },
+      { icon: '💡', label: 'Iluminación LED bajo consumo' }
     ]
   },
   {
@@ -94,6 +119,17 @@ export const PRODUCTS: Product[] = [
       'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1200&q=80&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=1200&q=80&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200&q=80&auto=format&fit=crop'
+    ],
+    youtubeVideoId: 'L_jWHffIx5E',
+    highlights: [
+      { icon: '👨‍👩‍👧‍👦', text: 'Capacidad real para 6 personas cómodas' },
+      { icon: '🔧', text: 'Unidad usada 100% revisada en taller' }
+    ],
+    equipment: [
+      { icon: '🛏️', label: 'Cama matrimonial + 4 literas' },
+      { icon: '🍽️', label: 'Comedor convertible en cama' },
+      { icon: '🛁', label: 'Baño amplio' },
+      { icon: '🍳', label: 'Cocina de 4 hornallas con horno' }
     ]
   },
   {
@@ -125,6 +161,17 @@ export const PRODUCTS: Product[] = [
       'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=1200&q=80&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200&q=80&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=80&auto=format&fit=crop'
+    ],
+    youtubeVideoId: 'L_jWHffIx5E',
+    highlights: [
+      { icon: '☀️', text: 'Autonomía energética (Panel solar)' },
+      { icon: '🏕️', text: 'Preparada para camping salvaje' }
+    ],
+    equipment: [
+      { icon: '🔋', label: 'Batería de ciclo profundo' },
+      { icon: '☀️', label: 'Panel solar 150W' },
+      { icon: '🚰', label: 'Tanque de aguas blancas 100L' },
+      { icon: '🛏️', label: 'Cama matrimonial + 1 litera' }
     ]
   },
   {
@@ -156,6 +203,18 @@ export const PRODUCTS: Product[] = [
       'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1567103472667-6898f3a79cf2?w=1200&q=80&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=80&auto=format&fit=crop'
+    ],
+    youtubeVideoId: 'L_jWHffIx5E',
+    highlights: [
+      { icon: '👩‍🍳', text: 'Diseñado por gastronómicos' },
+      { icon: '📄', text: 'Listo para habilitación bromatológica' }
+    ],
+    equipment: [
+      { icon: '🔥', label: 'Plancha lomitera doble' },
+      { icon: '🍟', label: 'Freidora 8L' },
+      { icon: '💨', label: 'Campana extractora industrial' },
+      { icon: '🧊', label: 'Heladera mostrador de acero' },
+      { icon: '🚰', label: 'Bacha lavamanos con bomba' }
     ]
   },
   {
@@ -187,6 +246,17 @@ export const PRODUCTS: Product[] = [
       'https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?w=1200&q=80&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1567103472667-6898f3a79cf2?w=1200&q=80&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=80&auto=format&fit=crop'
+    ],
+    youtubeVideoId: 'L_jWHffIx5E',
+    highlights: [
+      { icon: '☕', text: 'Especial para cafetería al paso' },
+      { icon: '📏', text: 'Tamaño compacto, entra en ferias' }
+    ],
+    equipment: [
+      { icon: '☕', label: 'Barra mostrador de madera' },
+      { icon: '⚡', label: 'Instalación eléctrica reforzada' },
+      { icon: '🚰', label: 'Sistema de agua para máquina espresso' },
+      { icon: '📦', label: 'Estantes para vasos y descartables' }
     ]
   },
   {
@@ -218,9 +288,22 @@ export const PRODUCTS: Product[] = [
       'https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?w=1200&q=80&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=80&auto=format&fit=crop'
+    ],
+    youtubeVideoId: 'L_jWHffIx5E',
+    highlights: [
+      { icon: '🥩', text: 'Especializado en carnes y choripán' },
+      { icon: '💨', text: 'Doble campana extractora' }
+    ],
+    equipment: [
+      { icon: '🔥', label: 'Parrilla a gas de 1.5m' },
+      { icon: '🍳', label: 'Plancha hamburguesera' },
+      { icon: '💨', label: 'Doble sistema de extracción' },
+      { icon: '🧊', label: 'Heladera exhibidora vertical' }
     ]
   }
 ];
+
+
 
 export const FAQS = [
   {

@@ -26,11 +26,15 @@ export const Home: React.FC = () => {
         onTypeSelect={handleCategoryNavigation} 
       />
       
-      <AboutSection />
+      <div id="nosotros" className="scroll-mt-16">
+        <AboutSection />
+      </div>
 
       <ExperienceSection />
       
-      <FaqSection />
+      <div id="faq" className="scroll-mt-16">
+        <FaqSection />
+      </div>
 
        {/* Instagram Strip */}
       <InstagramStrip />

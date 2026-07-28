@@ -17,6 +17,6 @@ export const pushToDataLayer = (eventName: string, payload: DataLayerPayload = {
       event: eventName,
       ...payload,
     });
-    console.log(`[DataLayer Event] ${eventName}:`, payload);
+    // console.log(`[DataLayer Event] ${eventName}:`, payload);
   }
 };
