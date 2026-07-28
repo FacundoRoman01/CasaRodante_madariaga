@@ -47,14 +47,15 @@ export const ExperienceSection: React.FC = () => {
   return (
     <section className="relative bg-[#0C0A06] text-[#F5EBD8] py-24 px-4 md:px-12 overflow-hidden border-t border-[#1F1B12]">
       
-      {/* Background Image / Gradient */}
-      <div className="absolute inset-0 pointer-events-none opacity-25 mix-blend-luminosity">
+      {/* Background Image / Gradient - CORREGIDO PARA MOSTRAR COLOR */}
+      <div className="absolute inset-0 pointer-events-none z-0">
         <img
           src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1800&q=80&auto=format&fit=crop"
-          alt=""
-          className="w-full h-full object-cover"
+          alt="Atardecer"
+          className="w-full h-full object-cover opacity-60"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0C0A06] via-[#0C0A06]/80 to-[#0C0A06]" />
+        {/* Gradiente cálido: oscuro arriba y abajo, pero deja pasar el sol en el medio */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0C0A06] via-[#3A1E04]/40 to-[#0C0A06]" />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto space-y-16">
@@ -79,7 +80,7 @@ export const ExperienceSection: React.FC = () => {
         {/* Staggered Cards with Pin & Connecting Line */}
         <div className="relative max-w-4xl mx-auto py-8">
           
-          {/* Dashed Connecting SVG Path animado - VISIBLE EN MOBILE TAMBIÉN */}
+          {/* Dashed Connecting SVG Path animado */}
           <svg
             aria-hidden="true"
             className="absolute inset-0 w-full h-full pointer-events-none text-[#F0A845]/50 block"
