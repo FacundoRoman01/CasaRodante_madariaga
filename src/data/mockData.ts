@@ -1,179 +1,457 @@
 
 import { Product } from '../types';
 
-export const WHATSAPP_NUMBER = '5492267554433'; 
+export const WHATSAPP_NUMBER = '5492267554433';
 
 export const PRODUCTS: Product[] = [
   {
-    id: 'patagonia-620',
+    id: 'modelo-250', // Podés cambiarlo por el nombre real del modelo
     type: 'casas',
-    name: 'Patagonia 620',
-    price: 28500,
+    name: 'Modelo 2.50m', // Podés actualizar este nombre
+    price: 5800000,
     status: 'nuevo',
     year: 2024,
-    length: 6.2,
-    capacity: 4,
-    beds: 2,
-    specLine: '6.20 M · 4 PERS · 2 EJES',
+    length: 2.5,
+    capacity: 2,
+    beds: 1,
+    specLine: '2.50 M · 2 PERS',
     specGrid: [
-      { label: 'LARGO', value: '6.20 M' },
-      { label: 'ANCHO', value: '2.20 M' },
-      { label: 'CAPACIDAD', value: '4 PERSONAS' },
-      { label: 'EJES', value: '2' },
+      { label: 'LARGO', value: '2.50 M' },
+      { label: 'ANCHO', value: '1.60 M' },
+      { label: 'ALTO', value: '1.85 M' },
+      { label: 'CAPACIDAD', value: '2 PERSONAS' },
       { label: 'AÑO', value: '2024' },
-      { label: 'BAÑO', value: 'BAÑO COMPLETO' },
+      { label: 'BAÑO', value: 'INODORO QUÍMICO' },
     ],
-    shortDesc: 'La rodante para la familia que no se quiere privar de nada. Baño completo, cocina full y dos ambientes bien separados.',
+    shortDesc: 'La opción ideal y compacta para parejas. Cuenta con el equipamiento estándar necesario para que el viaje sea cómodo y práctico.',
     descParas: [
-      'La rodante para la familia que no se quiere privar de nada. Baño completo, cocina full y dos ambientes bien separados para que el viaje largo sea descanso, no aguante.',
-      'Chasis reforzado para la ruta a la costa y terminaciones de taller: la fabricamos y la probamos nosotros antes de entregártela.'
+      'Una rodante versátil y liviana pensada especialmente para dos personas. Su diseño optimizado en 2.50 metros de largo te permite viajar con agilidad sin sacrificar la comodidad de un buen descanso.',
+      'Viene lista para salir a la ruta: cuenta con cama matrimonial, anafe doble hornalla y sistema de tanques de aguas blancas y grises, además de inodoro químico.'
     ],
     images: [
-      'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=1200&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1200&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=80&auto=format&fit=crop'
+      '/uploads/casillarodante_2_5_metros/casilla-5c.webp',
+      '/uploads/casillarodante_2_5_metros/casilla-5.webp',
+      '/uploads/casillarodante_2_5_metros/casilla-5b.webp',
+
     ],
     youtubeVideoId: 'L_jWHffIx5E', // Reemplazar por el ID real de YouTube
     highlights: [
-      { icon: '⭐', text: 'El modelo más elegido por las familias' },
-      { icon: '🛡️', text: 'Chasis reforzado doble eje para ruta' }
+      { icon: '⭐', text: 'Diseño compacto y liviano ideal para 2 personas' },
+      { icon: '💧', text: 'Autonomía con tanques de aguas blancas y grises' }
     ],
     equipment: [
-      { icon: '🛏️', label: 'Cama matrimonial + 2 literas' },
-      { icon: '🛁', label: 'Baño completo con ducha' },
-      { icon: '🍳', label: 'Cocina con anafe de 2 hornallas' },
-      { icon: '🧊', label: 'Heladera trial' },
-      { icon: '⚡', label: 'Instalación 220v y 12v' },
-      { icon: '🪟', label: 'Ventanas levadizas con mosquitero' }
+      { icon: '🛏️', label: 'Cama matrimonial' },
+      { icon: '🍳', label: 'Anafe doble hornalla' },
+      { icon: '🚽', label: 'Inodoro químico' },
+      { icon: '💧', label: 'Tanque de aguas blancas' },
+      { icon: '🚰', label: 'Tanque de aguas grises' }
     ]
   },
   {
-    id: 'costera-480',
+    id: 'modelo-350', // Podés cambiarlo por el nombre real del modelo
     type: 'casas',
-    name: 'Costera 480',
-    price: 19900,
+    name: 'Modelo 3.50m', // Podés actualizar este nombre
+    price: 7800000,
     status: 'nuevo',
-    year: 2023,
-    length: 4.8,
+    year: 2024,
+    length: 3.5,
+    capacity: 4,
+    beds: 3, // 1 matrimonial + 2 individuales
+    specLine: '3.50 M · 4 PERS',
+    specGrid: [
+      { label: 'LARGO', value: '3.50 M' },
+      { label: 'ANCHO', value: '1.90 M' },
+      { label: 'ALTO', value: '1.85 M' },
+      { label: 'CAPACIDAD', value: '4 PERSONAS' },
+      { label: 'AÑO', value: '2024' },
+      { label: 'BAÑO', value: 'INODORO QUÍMICO' }
+    ],
+    shortDesc: 'La opción perfecta para la familia. Con 3.50 metros, ofrece comodidad para 4 personas con todo el equipamiento necesario para disfrutar.',
+    descParas: [
+      'Una rodante pensada para la comodidad familiar. Su diseño de 3.50 metros de largo permite que 4 personas viajen y descansen cómodamente sin perder maniobrabilidad en la ruta.',
+      'Viene equipada con todo lo necesario para salir: cama matrimonial más dos camas individuales, anafe doble hornalla, inodoro químico y una excelente autonomía gracias a su tanque de aguas blancas de 80 litros.'
+    ],
+    images: [
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casilla-7e.webp',
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casilla-7.webp',
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casilla-7b.webp',
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casilla-7c.webp',
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casilla-7d.webp',
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casilla-7f.webp',
+    ],
+    youtubeVideoId: 'L_jWHffIx5E', // Reemplazar por el ID real de YouTube
+    highlights: [
+      { icon: '👨‍👩‍👧‍👦', text: 'Espacio optimizado para 4 personas' },
+      { icon: '💧', text: 'Gran autonomía con tanque de 80L' }
+    ],
+    equipment: [
+      { icon: '🛏️', label: 'Cama matrimonial + 2 individuales' },
+      { icon: '🍳', label: 'Anafe doble hornalla' },
+      { icon: '🚽', label: 'Inodoro químico' },
+      { icon: '💧', label: 'Tanque 80L de aguas blancas' },
+      { icon: '🚰', label: 'Tanque de aguas grises' }
+    ]
+  },
+  {
+    id: 'modelo-350-b', // Podés ajustar este ID según necesites
+    type: 'casas',
+    name: 'Modelo 3.50m', // Podés actualizar este nombre
+    price: 7800000,
+    status: 'nuevo', // Lo pasé a 'nuevo', cambialo a 'usado' si es de segunda mano
+    year: 2024,
+    length: 3.5,
+    capacity: 4,
+    beds: 3,
+    specLine: '3.50 M · 4 PERS',
+    specGrid: [
+      { label: 'LARGO', value: '3.50 M' },
+      { label: 'ANCHO', value: '1.90 M' },
+      { label: 'ALTO', value: '1.80 M' },
+      { label: 'CAPACIDAD', value: '4 PERSONAS' },
+      { label: 'AÑO', value: '2024' },
+      { label: 'BAÑO', value: 'INODORO QUÍMICO' }
+    ],
+    shortDesc: 'Una rodante compacta pero familiar. Cuatro plazas reales, excelente autonomía y lista para salir a la ruta.',
+    descParas: [
+      'La opción ideal para la familia que busca agilidad sin perder comodidad. En sus 3.50 metros ofrece un espacio optimizado con cuatro plazas reales para un descanso confortable.',
+      'Está completamente equipada para tu viaje: cuenta con cama matrimonial y dos camas individuales, anafe doble, inodoro químico y una excelente autonomía gracias a su tanque de aguas blancas de 80 litros.'
+    ],
+    images: [
+      '/uploads/casilla_rodante_3_50mts_puerta_trasera/casilla-6.webp',
+      '/uploads/casilla_rodante_3_50mts_puerta_trasera/casilla-6a.webp',
+      '/uploads/casilla_rodante_3_50mts_puerta_trasera/casilla-6b.webp',
+      '/uploads/casilla_rodante_3_50mts_puerta_trasera/casilla-6c.webp'
+    ],
+    youtubeVideoId: 'L_jWHffIx5E',
+    highlights: [
+      { icon: '👨‍👩‍👧‍👦', text: 'Capacidad real para 4 personas cómodas' },
+      { icon: '💧', text: 'Tanque de 80L para mayor autonomía' }
+    ],
+    equipment: [
+      { icon: '🛏️', label: 'Cama matrimonial + 2 individuales' },
+      { icon: '🍳', label: 'Anafe doble hornalla' },
+      { icon: '🚽', label: 'Inodoro químico' },
+      { icon: '💧', label: 'Tanque 80L de aguas blancas' },
+      { icon: '🚰', label: 'Tanque de aguas grises' }
+    ]
+  },
+  {
+    id: 'modelo-300', // Podés ajustar este ID
+    type: 'casas',
+    name: 'Modelo 3.00m', // Podés actualizar este nombre
+    price: 6900000,
+    status: 'nuevo',
+    year: 2024,
+    length: 3.0,
     capacity: 2,
     beds: 1,
-    specLine: '4.80 M · 2 PERS · 1 EJE',
+    specLine: '3.00 M · 2 PERS',
     specGrid: [
-      { label: 'LARGO', value: '4.80 M' },
-      { label: 'ANCHO', value: '2.10 M' },
+      { label: 'LARGO', value: '3.00 M' },
+      { label: 'ANCHO', value: '2.00 M' },
+      { label: 'ALTO', value: '1.90 M' },
       { label: 'CAPACIDAD', value: '2 PERSONAS' },
-      { label: 'EJES', value: '1' },
-      { label: 'AÑO', value: '2023' },
-      { label: 'EQUIPAMIENTO', value: 'KITCHENETTE' }
+      { label: 'AÑO', value: '2024' },
+      { label: 'BAÑO', value: 'INODORO QUÍMICO' }
     ],
-    shortDesc: 'Liviana, ágil y perfecta para escapadas de dos. Entra en cualquier lugar y la remolcás sin drama.',
+    shortDesc: 'El equilibrio ideal entre comodidad y maniobrabilidad para viajar en pareja. Cuenta con todo lo básico y necesario para tu próxima aventura.',
     descParas: [
-      'Liviana, ágil y perfecta para escapadas de dos. Entra en cualquier lugar de Cariló o Villa Gesell y la remolcás sin drama.',
-      'Kitchenette equipada, cama fija y todo lo que necesitás para el fin de semana largo.'
+      'Una rodante de 3.00 metros de largo diseñada exclusivamente para dos personas. Su amplitud de 2.00 metros de ancho te brinda un interior espacioso y confortable para disfrutar de tus escapadas.',
+      'Viene equipada lista para usar con anafe doble hornalla, inodoro químico y sistema de tanques de aguas blancas y grises, brindándote la autonomía necesaria para viajar sin preocupaciones.'
     ],
     images: [
-      'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=1200&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=80&auto=format&fit=crop'
+      '/uploads/Casilla_rodante_3mts/casilla-3.webp',
+      '/uploads/Casilla_rodante_3mts/casilla-3a.webp',
+      '/uploads/Casilla_rodante_3mts/casilla-3b.webp',
+      '/uploads/Casilla_rodante_3mts/casilla-3d.webp',
+      '/uploads/Casilla_rodante_3mts/casilla-3e.webp',
+      '/uploads/Casilla_rodante_3mts/casilla-3f.webp',
+      '/uploads/Casilla_rodante_3mts/casilla-3g.webp'
     ],
     youtubeVideoId: 'L_jWHffIx5E',
     highlights: [
-      { icon: '🍃', text: 'Súper liviana, ideal para vehículos chicos' },
-      { icon: '⚡', text: 'Lista para enganchar y salir' }
+      { icon: '✨', text: 'Amplitud interior destacada con 2.00m de ancho' },
+      { icon: '💧', text: 'Autonomía con tanques de aguas blancas y grises' }
     ],
     equipment: [
-      { icon: '🛏️', label: 'Cama matrimonial fija' },
-      { icon: '🍳', label: 'Kitchenette integrada' },
-      { icon: '🚽', label: 'Baño químico' },
-      { icon: '💡', label: 'Iluminación LED bajo consumo' }
+      { icon: '🛏️', label: 'Cama para 2 personas' },
+      { icon: '🍳', label: 'Anafe doble hornalla' },
+      { icon: '🚽', label: 'Inodoro químico' },
+      { icon: '💧', label: 'Tanque de aguas blancas' },
+      { icon: '🚰', label: 'Tanque de aguas grises' }
     ]
   },
+
+
   {
-    id: 'familiar-720',
+    id: 'modelo-250-compacto', // Podés ajustarlo a tu nomenclatura
     type: 'casas',
-    name: 'Familiar 720',
-    price: 24000,
-    status: 'usado',
-    year: 2022,
-    length: 7.2,
-    capacity: 6,
-    beds: 3,
-    specLine: '7.20 M · 6 PERS · 2 EJES',
+    name: 'Modelo 2.50m Compacto', // Podés actualizar este nombre
+    price: 4300000,
+    status: 'nuevo',
+    year: 2024,
+    length: 2.5,
+    capacity: 2,
+    beds: 1,
+    specLine: '2.50 M · 2 PERS',
     specGrid: [
-      { label: 'LARGO', value: '7.20 M' },
-      { label: 'ANCHO', value: '2.30 M' },
-      { label: 'CAPACIDAD', value: '6 PERSONAS' },
-      { label: 'EJES', value: '2' },
-      { label: 'AÑO', value: '2022' },
-      { label: 'ESTADO', value: 'REVISADA' }
+      { label: 'LARGO', value: '2.50 M' },
+      { label: 'ANCHO', value: '1.30 M' },
+      { label: 'CAPACIDAD', value: '2 PERSONAS' },
+      { label: 'AÑO', value: '2024' },
+      { label: 'BAÑO', value: 'INODORO QUÍMICO' },
     ],
-    shortDesc: 'La grande de la familia, usada y en excelente estado. Seis plazas reales, litera doble y living amplio.',
+    shortDesc: 'Nuestra opción más ligera y económica. Ultra compacta, fácil de remolcar con cualquier vehículo y con el equipamiento básico para salir.',
     descParas: [
-      'La grande de la familia, usada y en excelente estado. Seis plazas reales, litera doble y living amplio.',
-      'Revisada punto por punto en nuestro taller de Madariaga. Se entrega lista para salir a la ruta.'
+      'Ideal para quienes buscan una rodante práctica y muy fácil de remolcar. Con 2.50 metros de largo y un ancho optimizado de 1.30 metros, te garantiza agilidad total en la ruta y bajo consumo de combustible.',
+      'A pesar de su diseño súper compacto, no renuncia a lo esencial para el descanso: incluye cama matrimonial, anafe doble, inodoro químico y autonomía de agua.'
     ],
     images: [
-      'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1200&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=1200&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200&q=80&auto=format&fit=crop'
+      '/uploads/mini_casilla_rodante/casilla-4.webp',
+      '/uploads/mini_casilla_rodante/casillaa-4.webp',
+      '/uploads/mini_casilla_rodante/casillab-4.webp',
+      '/uploads/mini_casilla_rodante/casillac-4.webp'
     ],
-    youtubeVideoId: 'L_jWHffIx5E',
+    youtubeVideoId: 'L_jWHffIx5E', // Reemplazar por el ID real de YouTube
     highlights: [
-      { icon: '👨‍👩‍👧‍👦', text: 'Capacidad real para 6 personas cómodas' },
-      { icon: '🔧', text: 'Unidad usada 100% revisada en taller' }
+      { icon: '🍃', text: 'Diseño aerodinámico ultra liviano (1.30m ancho)' },
+      { icon: '💰', text: 'Excelente relación calidad-precio' }
     ],
     equipment: [
-      { icon: '🛏️', label: 'Cama matrimonial + 4 literas' },
-      { icon: '🍽️', label: 'Comedor convertible en cama' },
-      { icon: '🛁', label: 'Baño amplio' },
-      { icon: '🍳', label: 'Cocina de 4 hornallas con horno' }
+      { icon: '🛏️', label: 'Cama matrimonial' },
+      { icon: '🍳', label: 'Anafe doble hornalla' },
+      { icon: '🚽', label: 'Inodoro químico' },
+      { icon: '💧', label: 'Tanque de aguas blancas' },
+      { icon: '🚰', label: 'Tanque de aguas grises' }
     ]
   },
+
   {
-    id: 'nomade-520',
+    id: 'modelo-familiar-premium', // Podés ajustarlo a tu nomenclatura
     type: 'casas',
-    name: 'Nómade 520',
-    price: 22400,
+    name: 'Familiar Premium 6 Pers.', // Podés actualizar este nombre
+    price: 23900000,
+    status: 'nuevo',
+    year: 2024,
+    length: 6.0, // COMPLETAR: Valor estimado, actualizá con el largo real
+    capacity: 6,
+    beds: 3, // COMPLETAR: Ajustá según si tiene cuchetas o comedor convertible
+    specLine: '6 PERS · FRENOS ELÉCTRICOS · HOMOLOGADA',
+    specGrid: [
+      { label: 'CAPACIDAD', value: '6 PERSONAS' },
+      { label: 'SEGURIDAD', value: 'FRENOS ELÉCTRICOS' },
+      { label: 'LEGAL', value: 'HOMOLOGADA Y PATENTADA' },
+      { label: 'AGUA', value: 'TRIPLE TANQUE' },
+      { label: 'AGUA CALIENTE', value: 'CALEFÓN A GAS' },
+      { label: 'BAÑO', value: 'INODORO A GUILLOTINA' }
+    ],
+    shortDesc: 'La opción definitiva para familias numerosas. Equipamiento premium, frenos eléctricos y lista para rodar de forma 100% legal.',
+    descParas: [
+      'Pensada para grandes familias que buscan el máximo confort y seguridad en la ruta. Esta unidad premium cuenta con capacidad real para 6 personas y está equipada con frenos eléctricos para que el viaje sea súper seguro.',
+      'Su nivel de equipamiento es superior: incluye inodoro a guillotina, calefón a gas y un sistema de triple tanque de agua para una autonomía excepcional. Además, se entrega completamente homologada y patentada, lista para enganchar y salir.'
+    ],
+    images: [
+      '/uploads/Casilla-rodante-5-20mts-Full/casilla-1.webp',
+      '/uploads/Casilla-rodante-5-20mts-Full/casilla-1a.webp',
+      '/uploads/Casilla-rodante-5-20mts-Full/casilla-1b.webp',
+      '/uploads/Casilla-rodante-5-20mts-Full/casilla-1c.webp',
+      '/uploads/Casilla-rodante-5-20mts-Full/casilla-1d.webp',
+      '/uploads/Casilla-rodante-5-20mts-Full/casilla-1e.webp',
+      '/uploads/Casilla-rodante-5-20mts-Full/casilla-1f.webp',
+      '/uploads/Casilla-rodante-5-20mts-Full/casilla-1g.webp',
+      '/uploads/Casilla-rodante-5-20mts-Full/casilla-1h.webp',
+      '/uploads/Casilla-rodante-5-20mts-Full/casilla-1i.webp'
+    ],
+    youtubeVideoId: 'L_jWHffIx5E', // Reemplazar por el ID real de YouTube
+    highlights: [
+      { icon: '📝', text: 'Homologada y patentada, lista para circular' },
+      { icon: '🛡️', text: 'Frenos eléctricos para máxima seguridad' }
+    ],
+    equipment: [
+      { icon: '🚽', label: 'Inodoro a guillotina' },
+      { icon: '💧', label: 'Triple tanque de agua' },
+      { icon: '🔥', label: 'Calefón a gas' },
+      { icon: '🛑', label: 'Frenos eléctricos' },
+      { icon: '📄', label: 'Homologada y patentada' }
+    ]
+  },
+
+  {
+    id: 'modelo-520', // Podés ajustarlo a tu nomenclatura
+    type: 'casas', 
+    name: 'Modelo 5.20m', // Podés actualizar este nombre
+    price: 12200000,
     status: 'nuevo',
     year: 2024,
     length: 5.2,
-    capacity: 3,
-    beds: 2,
-    specLine: '5.20 M · 3 PERS · 1 EJE',
+    capacity: 5,
+    beds: 4, // 1 matrimonial + 3 individuales
+    specLine: '5.20 M · 5 PERS',
     specGrid: [
       { label: 'LARGO', value: '5.20 M' },
-      { label: 'ANCHO', value: '2.10 M' },
-      { label: 'CAPACIDAD', value: '3 PERSONAS' },
-      { label: 'EJES', value: '1' },
+      { label: 'ANCHO', value: '1.95 M' },
+      { label: 'ALTO', value: '1.85 M' },
+      { label: 'CAPACIDAD', value: '5 PERSONAS' },
       { label: 'AÑO', value: '2024' },
-      { label: 'ENERGÍA', value: 'PANEL SOLAR' }
+      { label: 'BAÑO', value: 'INODORO QUÍMICO' },
     ],
-    shortDesc: 'Para el que se va lejos y sin apuro. Panel solar, batería auxiliar y tanque de agua generoso.',
+    shortDesc: 'Amplitud y confort para toda la familia. Con 5.20 metros de largo, ofrece el espacio ideal para 5 personas y excelente autonomía.',
     descParas: [
-      'Para el que se va lejos y sin apuro. Panel solar, batería auxiliar y tanque de agua generoso para el que hace camping salvaje.',
-      'El equilibrio justo entre tamaño y autonomía.'
+      'Pensada para que las familias numerosas viajen con total comodidad sin sentirse apretados. Sus 5.20 metros de largo permiten acomodar a 5 personas en una distribución espaciosa, con un ancho de 1.95 metros que brinda una excelente habitabilidad interior.',
+      'Incluye todo el equipamiento estándar para disfrutar del viaje: cama matrimonial y tres camas individuales, anafe doble hornalla, inodoro químico y una gran autonomía gracias a su tanque de aguas blancas de 80 litros.'
     ],
     images: [
-      'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1200&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=1200&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=80&auto=format&fit=crop'
+      '/uploads/casilla_rodante_5-20mts/casilla-10.webp',
+      '/uploads/casilla_rodante_5-20mts/casilla-10a.webp',
+      '/uploads/casilla_rodante_5-20mts/casilla-10b.webp',
+      '/uploads/casilla_rodante_5-20mts/casilla-10c.webp'
     ],
-    youtubeVideoId: 'L_jWHffIx5E',
+    youtubeVideoId: 'L_jWHffIx5E', // Reemplazar por el ID real de YouTube
     highlights: [
-      { icon: '☀️', text: 'Autonomía energética (Panel solar)' },
-      { icon: '🏕️', text: 'Preparada para camping salvaje' }
+      { icon: '👨‍👩‍👧‍👦', text: 'Espacio y distribución ideal para 5 personas' },
+      { icon: '💧', text: 'Gran autonomía con tanque de 80L' }
     ],
     equipment: [
-      { icon: '🔋', label: 'Batería de ciclo profundo' },
-      { icon: '☀️', label: 'Panel solar 150W' },
-      { icon: '🚰', label: 'Tanque de aguas blancas 100L' },
-      { icon: '🛏️', label: 'Cama matrimonial + 1 litera' }
+      { icon: '🛏️', label: 'Cama matrimonial + 3 individuales' },
+      { icon: '🍳', label: 'Anafe doble hornalla' },
+      { icon: '🚽', label: 'Inodoro químico' },
+      { icon: '💧', label: 'Tanque 80L de aguas blancas' },
+      { icon: '🚰', label: 'Tanque de aguas grises' }
     ]
-  },
+},
+
+{
+    id: 'modelo-400', // Podés ajustarlo a tu nomenclatura
+    type: 'casas', 
+    name: 'Modelo 4.00m', // Podés actualizar este nombre
+    price: 8800000,
+    status: 'nuevo',
+    year: 2024,
+    length: 4.0,
+    capacity: 4,
+    beds: 3, // 1 matrimonial + 2 individuales
+    specLine: '4.00 M · 4 PERS',
+    specGrid: [
+      { label: 'LARGO', value: '4.00 M' },
+      { label: 'ANCHO', value: '1.95 M' },
+      { label: 'ALTO', value: '1.88 M' },
+      { label: 'CAPACIDAD', value: '4 PERSONAS' },
+      { label: 'AÑO', value: '2024' },
+      { label: 'BAÑO', value: 'INODORO QUÍMICO' },
+    ],
+    shortDesc: 'El equilibrio perfecto entre espacio y maniobrabilidad. Cuatro metros de largo con comodidad absoluta para 4 personas.',
+    descParas: [
+      'Una rodante excelente para salir a la ruta en familia. Sus 4.00 metros de largo y 1.95 metros de ancho garantizan un habitáculo espacioso y un descanso confortable para 4 personas, sin volverse pesada ni difícil de maniobrar.',
+      'Viene con todo el equipamiento estándar que necesitás para arrancar tu viaje: cama matrimonial, dos camas individuales, anafe doble hornalla, inodoro químico y sistema de tanques para aguas blancas y grises.'
+    ],
+    images: [
+      '/uploads/casilla-rodante-4mts-para-4-personas/casilla-2.webp',
+      '/uploads/casilla-rodante-4mts-para-4-personas/casilla-2a.webp',
+      '/uploads/casilla-rodante-4mts-para-4-personas/casilla-2b.webp',
+      '/uploads/casilla-rodante-4mts-para-4-personas/casilla-2d.webp',
+      '/uploads/casilla-rodante-4mts-para-4-personas/casilla-2e.webp',
+      '/uploads/casilla-rodante-4mts-para-4-personas/casilla-2f.webp'
+    ],
+    youtubeVideoId: 'L_jWHffIx5E', // Reemplazar por el ID real de YouTube
+    highlights: [
+      { icon: '👨‍👩‍👧‍👦', text: 'Distribución interior ideal para 4 personas' },
+      { icon: '⚖️', text: 'Equilibrio perfecto entre tamaño y comodidad' }
+    ],
+    equipment: [
+      { icon: '🛏️', label: 'Cama matrimonial + 2 individuales' },
+      { icon: '🍳', label: 'Anafe doble hornalla' },
+      { icon: '🚽', label: 'Inodoro químico' },
+      { icon: '💧', label: 'Tanque de aguas blancas' },
+      { icon: '🚰', label: 'Tanque de aguas grises' }
+    ]
+},
+{
+    id: 'modelo-460', // Podés ajustarlo a tu nomenclatura
+    type: 'casas', 
+    name: 'Modelo 4.60m', // Podés actualizar este nombre
+    price: 9600000,
+    status: 'nuevo',
+    year: 2024,
+    length: 4.6,
+    capacity: 4,
+    beds: 3, // Ajustar según distribución real (ej. 1 matrimonial + 2 cuchetas)
+    specLine: '4.60 M · 4 PERS',
+    specGrid: [
+      { label: 'LARGO', value: '4.60 M' },
+      { label: 'ANCHO', value: '1.95 M' },
+      { label: 'ALTO', value: '1.85 M' },
+      { label: 'CAPACIDAD', value: '4 PERSONAS' },
+      { label: 'AÑO', value: '2024' },
+      { label: 'BAÑO', value: 'INODORO QUÍMICO' },
+    ],
+    shortDesc: 'Gran habitabilidad y confort para 4 personas. Con 4.60 metros de largo, disfrutarás de espacios más amplios y un viaje súper relajado.',
+    descParas: [
+      'Este modelo de 4.60 metros destaca por ofrecer un interior súper espacioso para 4 personas. Su largo extendido y su ancho de 1.95 metros garantizan mayor movilidad y comodidad para toda la familia durante las vacaciones.',
+      'Incluye el equipamiento estándar esencial para salir a la ruta: camas para cuatro personas, anafe doble hornalla, inodoro químico y sistema de tanques para aguas blancas y grises.'
+    ],
+    images: [
+      '/uploads/casilla-rodante-4-5mts/casilla-9.webp',
+      '/uploads/casilla-rodante-4-5mts/casilla-9a.webp',
+      '/uploads/casilla-rodante-4-5mts/casilla-9b.webp',
+      '/uploads/casilla-rodante-4-5mts/casilla-9c.webp'
+    ],
+    youtubeVideoId: 'L_jWHffIx5E', // Reemplazar por el ID real de YouTube
+    highlights: [
+      { icon: '🏕️', text: 'Gran habitabilidad interior por sus 4.60m de largo' },
+      { icon: '👨‍👩‍👧‍👦', text: 'Comodidad total para 4 personas' }
+    ],
+    equipment: [
+      { icon: '🛏️', label: 'Camas para 4 personas' }, // Ajustar distribución
+      { icon: '🍳', label: 'Anafe doble hornalla' },
+      { icon: '🚽', label: 'Inodoro químico' },
+      { icon: '💧', label: 'Tanque de aguas blancas' },
+      { icon: '🚰', label: 'Tanque de aguas grises' }
+    ]
+},
+{
+    id: 'modelo-380', // Podés ajustarlo a tu nomenclatura
+    type: 'casas', 
+    name: 'Modelo 3.80m', // Podés actualizar este nombre
+    price: 8200000,
+    status: 'nuevo',
+    year: 2024,
+    length: 3.8,
+    capacity: 4,
+    beds: 3, // Asumo 1 matrimonial + 2 individuales
+    specLine: '3.80 M · 4 PERS',
+    specGrid: [
+      { label: 'LARGO', value: '3.80 M' },
+      { label: 'ANCHO', value: '1.95 M' },
+      { label: 'ALTO', value: '1.85 M' },
+      { label: 'CAPACIDAD', value: '4 PERSONAS' },
+      { label: 'AÑO', value: '2024' },
+      { label: 'BAÑO', value: 'INODORO QUÍMICO' },
+    ],
+    shortDesc: 'El tamaño intermedio ideal. Con 3.80 metros, encontrás el punto justo entre agilidad en la ruta y comodidad para 4 personas.',
+    descParas: [
+      'Esta rodante se ubica en el punto dulce de las dimensiones: sus 3.80 metros de largo y 1.95 metros de ancho te dan todo el espacio que 4 personas necesitan para descansar, manteniendo un peso y un tamaño súper amigables para remolcar.',
+      'Viene preparada con todo el equipamiento para tus vacaciones: cama matrimonial y camas individuales, anafe doble hornalla, inodoro químico y una destacada autonomía gracias a su tanque de 80 litros de aguas blancas.'
+    ],
+    images: [
+      '/uploads/casilla-rodante-3-80mts/casilla-8.webp',
+      '/uploads/casilla-rodante-3-80mts/casilla-8a.webp',
+      '/uploads/casilla-rodante-3-80mts/casilla-8b.webp',
+      '/uploads/casilla-rodante-3-80mts/casilla-8c.webp'
+    ],
+    youtubeVideoId: 'L_jWHffIx5E', // Reemplazar por el ID real de YouTube
+    highlights: [
+      { icon: '⚖️', text: 'Dimensiones intermedias ideales (3.80m)' },
+      { icon: '💧', text: 'Gran autonomía con tanque de 80L' }
+    ],
+    equipment: [
+      { icon: '🛏️', label: 'Cama matrimonial + individuales' },
+      { icon: '🍳', label: 'Anafe doble hornalla' },
+      { icon: '🚽', label: 'Inodoro químico' },
+      { icon: '💧', label: 'Tanque 80L de aguas blancas' },
+      { icon: '🚰', label: 'Tanque de aguas grises' }
+    ]
+},
+
   {
     id: 'gastro-420',
     type: 'food',

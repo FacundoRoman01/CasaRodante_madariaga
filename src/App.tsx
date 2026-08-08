@@ -3,12 +3,16 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
-import { Catalog } from './pages/Catalog'; // 1. Importamos la nueva página del catálogo
+import { Catalog } from './pages/Catalog'; 
 import { ProductDetail } from './pages/ProductDetail';
 import { usePageTracking } from './hooks/usePageTracking';
 
-// Componente para restaurar scroll al cambiar de página
-const ScrollToTop: React.FC = () => {
+
+import { ScrollToTop } from './components/ScrollToTop'; 
+
+// 2. RENOMBRAMOS ESTE COMPONENTE A "ScrollRestoration"
+// Sirve para restaurar el scroll a cero al cambiar de ruta, sin chocar con el botón de arriba.
+const ScrollRestoration: React.FC = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -20,22 +24,27 @@ const ScrollToTop: React.FC = () => {
 
 // Componente Wrapper para ejecutar el Hook de Analytics
 const AppContent: React.FC = () => {
-  // 3. Tracking de Navegación SPA (GTM virtual_page_view)
+  // Tracking de Navegación SPA (GTM virtual_page_view)
   usePageTracking();
 
   return (
     <div className="min-h-screen bg-[#F7F7F5] text-[#17130D] flex flex-col font-['Archivo',sans-serif]">
-      <ScrollToTop />
+      {/* Usamos el componente renombrado */}
+      <ScrollRestoration /> 
+      
       <Header />
       <div className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/catalogo" element={<Catalog />} /> {/* 2. Actualizamos el elemento a <Catalog /> */}
+          <Route path="/catalogo" element={<Catalog />} /> 
           <Route path="/producto/:id" element={<ProductDetail />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </div>
       <Footer />
+
+      {/* 3. AGREGAMOS EL BOTÓN VISUAL ACÁ AL FINAL */}
+      <ScrollToTop />
     </div>
   );
 };

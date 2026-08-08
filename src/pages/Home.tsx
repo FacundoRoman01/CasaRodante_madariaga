@@ -9,6 +9,7 @@ import { ContactForm } from '../components/ContactForm';
 import { ProductType } from '../types';
 import { ExperienceSection } from '../components/ExperienceSection';
 import { InstagramStrip } from '../components/InstagramStrip';
+import { TestimonialsSection } from '../components/TestimonialsSection';
 
 export const Home: React.FC = () => {
   const navigate = useNavigate();
@@ -31,6 +32,9 @@ export const Home: React.FC = () => {
       </div>
 
       <ExperienceSection />
+
+
+      <TestimonialsSection />
       
       <div id="faq" className="scroll-mt-16">
         <FaqSection />

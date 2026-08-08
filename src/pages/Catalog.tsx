@@ -11,7 +11,7 @@ export const Catalog: React.FC = () => {
 
   const [filters, setFilters] = useState<FilterState>({
     type: initialType,
-    priceMax: 30000, // Ajustá esto según los precios reales de las rodantes
+    priceMax: 23900000, // Ajustá esto según los precios reales de las rodantes
     capacityMin: 0,
     bedsMin: 0,
     status: 'todos',
@@ -32,7 +32,7 @@ export const Catalog: React.FC = () => {
   const handleClearFilters = () => {
     const defaultFilters: FilterState = {
       type: 'casas',
-      priceMax: 30000,
+      priceMax: 23900000,
       capacityMin: 0,
       bedsMin: 0,
       status: 'todos',

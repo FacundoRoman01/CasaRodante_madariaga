@@ -66,7 +66,21 @@ export const Footer: React.FC = () => {
 
       <div className="max-w-7xl mx-auto pt-6 border-t border-[#E6E3DB] flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-[#8A8175]">
         <p>© {new Date().getFullYear()} Rodantes Madariaga. Todos los derechos reservados.</p>
-        <p>Fabricado con orgullo en General Madariaga 🛞</p>
+        <div className="flex flex-col md:flex-row items-center gap-2 md:gap-6">
+          <p>Fabricado con orgullo en General Madariaga 🛞</p>
+          <p className="hidden md:block text-[#D4CFC4]">|</p>
+          <p>
+            Desarrollo web por{' '}
+            <a
+              href="https://mfstudio.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#F0A845] hover:text-[#C2661C] transition-colors"
+            >
+              MF Studio
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );

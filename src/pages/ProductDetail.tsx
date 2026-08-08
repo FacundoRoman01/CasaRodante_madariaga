@@ -4,7 +4,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { PRODUCTS, WHATSAPP_NUMBER } from '../data/mockData';
 import { ProductCard } from '../components/ProductCard';
 import { ContactForm } from '../components/ContactForm';
-import { pushToDataLayer } from '../utils/analytics';
+import { pushToDataLayer } from '../utils/analytics'; // Importar la función de analítica
 
 export const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -14,6 +14,14 @@ export const ProductDetail: React.FC = () => {
 
   const [activeImgIndex, setActiveImgIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  // Función para rastrear el clic en el botón de WhatsApp de esta página
+  const handleWhatsAppClick = () => {
+    pushToDataLayer('generate_lead', {
+      method: 'whatsapp',
+      location: 'product_detail_cta', // Ubicación específica para este botón
+    });
+  };
 
   useEffect(() => {
     if (product) {
@@ -64,7 +72,7 @@ export const ProductDetail: React.FC = () => {
       {/* Back Breadcrumb */}
       <div className="mb-6">
         <button
-          onClick={() => navigate('/')}
+          onClick={() => navigate('/catalogo')}
           className="font-mono text-xs uppercase tracking-widest text-[#8A8175] hover:text-[#17130D] transition-colors flex items-center gap-1 font-bold"
         >
           ← VER TODAS LAS RODANTES
@@ -258,6 +266,7 @@ export const ProductDetail: React.FC = () => {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={handleWhatsAppClick} // <-- AÑADIR ESTA LÍNEA
               className="bg-[#25D366] hover:bg-[#20BD5A] text-white font-extrabold text-base py-4 px-8 rounded-full shadow-2xl inline-flex items-center justify-center gap-3 w-full sm:w-[340px] transition-transform hover:scale-105"
             >
               <span className="text-xl">💬</span>
