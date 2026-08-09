@@ -17,7 +17,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
   className = '',
 }) => {
   const formRef = useRef<HTMLFormElement>(null);
-  const recaptchaRef = useRef<ReCAPTCHA>(null); // Referencia para el reCAPTCHA
+  const recaptchaRef = useRef<ReCAPTCHA>(null); 
 
   const [formData, setFormData] = useState({
     name: '',

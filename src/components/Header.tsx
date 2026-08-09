@@ -71,22 +71,25 @@ export const Header: React.FC = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#F7F7F5]/85 backdrop-blur-md border-b border-[#E6E3DB] transition-all">
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-3 flex items-center justify-between">
-        {/* Logo */}
+       {/* Logo */}
         <Link 
           to="/" 
-          className="flex items-center gap-2 group"
+          className="flex items-center gap-3 group"
           onClick={() => pushToDataLayer('navigation_click', { menu_item: 'Logo', link_url: '/' })}
         >
           <img
-            src="/uploads/logo%20rodantes%20madariaga.png"
+            src="/uploads/logo_rodantes.webp" 
             alt="Rodantes Madariaga"
-            className="h-10 md:h-12 w-auto object-contain transition-transform group-hover:scale-105"
+            className="h-12 md:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             onError={(e) => {
-              e.currentTarget.style.display = 'none';
+              // Si falla el webp, intenta cargar el png como respaldo
+              e.currentTarget.src = "/uploads/logo%20rodantes%20madariaga.png";
             }}
           />
-          <span className="font-['Bricolage_Grotesque'] font-black text-lg md:text-xl text-[#17130D] uppercase tracking-tight">
-            Rodantes <span className="text-[#F0A845]">Madariaga</span>
+          
+          {/* Opcional: Si tu imagen es solo un ícono y querés que el nombre aparezca escrito en texto al lado, usá este span. Si tu imagen ya trae las letras, podés borrar esta etiqueta span por completo */}
+          <span className="hidden sm:block font-['Bricolage_Grotesque'] font-black text-xl text-[#17130D] uppercase tracking-tight">
+            Rodantes Madariaga
           </span>
         </Link>
 

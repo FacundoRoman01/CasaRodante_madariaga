@@ -19,7 +19,7 @@ export const CategoriesBanner: React.FC<CategoriesBannerProps> = ({ onTypeSelect
           alt="Casillas Rodantes"
           className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
           onError={(e) => {
-            e.currentTarget.src = 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=1200&q=80';
+            e.currentTarget.src = '/uploads/Casilla-rodante-5-20mts-Full/casilla-1.webp';
           }}
         />
         {/* Gradiente más intenso para destacar la tipografía gigante */}
@@ -50,7 +50,7 @@ export const CategoriesBanner: React.FC<CategoriesBannerProps> = ({ onTypeSelect
           alt="Food Trucks"
           className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
           onError={(e) => {
-            e.currentTarget.src = 'https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?w=1200&q=80';
+            e.currentTarget.src = '/uploads/food-truck-4-80mts-con-baño/foodtruck-4.webp';
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-100" />

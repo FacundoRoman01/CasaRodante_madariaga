@@ -3,70 +3,39 @@ import React, { useRef, useState, useEffect } from 'react';
 interface Testimonial {
   id: string;
   image: string;
-  clientName: string;
-  location: string;
-  model: string;
-  headline?: string;
-  pill?: string;
-  bottomBadge?: string;
+  alt: string;
 }
 
 const TESTIMONIALS: Testimonial[] = [
   {
     id: 't1',
-    image: 'https://images.unsplash.com/photo-1517457210348-703079e57d4b?w=800&q=80&auto=format&fit=crop',
-    clientName: 'Familia Rossi',
-    location: 'Mar del Plata',
-    model: 'Food Truck Personalizado',
+    image: '/uploads/foto_de_clientes/foto-cliente-1.webp',
+    alt: 'Familia Rossi con su Food Truck Personalizado',
   },
   {
     id: 't2',
-    image: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=800&q=80&auto=format&fit=crop',
-    clientName: 'Alberto y Graciela',
-    location: 'General Madariaga',
-    model: 'Patagonia 620',
-    headline: 'NUNCA ES TARDE',
-    pill: 'PARA EMPEZAR A VIAJAR',
+    image: '/uploads/foto_de_clientes/foto-cliente2.webp',
+    alt: 'Alberto y Graciela con su Patagonia 620',
   },
   {
     id: 't3',
-    image: 'https://images.unsplash.com/photo-1543807535-eceef0bc6599?w=800&q=80&auto=format&fit=crop',
-    clientName: 'Gastón & Equipo',
-    location: 'Tandil',
-    model: 'Food Truck Gastronómico',
+    image: '/uploads/foto_de_clientes/foto-cliente3.webp',
+    alt: 'Gastón & Equipo con su Food Truck Gastronómico',
   },
   {
     id: 't4',
-    image: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?w=800&q=80&auto=format&fit=crop',
-    clientName: 'Familia Benítez',
-    location: 'Bahía Blanca',
-    model: 'Costera 480',
+    image: '/uploads/foto_de_clientes/foto-cliente4.webp',
+    alt: 'Familia Benítez con su Costera 480',
   },
   {
     id: 't5',
-    image: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=800&q=80&auto=format&fit=crop',
-    clientName: 'Don Horacio',
-    location: 'Balcarce',
-    model: 'Familiar 720',
-    headline: 'CADA ENTREGA',
-    pill: 'ES UNA HISTORIA DIFERENTE',
-    bottomBadge: '🔑 ¿TE IMAGINÁS RECIBIENDO LA TUYA?',
+    image: '/uploads/foto_de_clientes/foto-cliente5.webp',
+    alt: 'Don Horacio con su Familiar 720',
   },
   {
     id: 't6',
-    image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80&auto=format&fit=crop',
-    clientName: 'Martín y Clara',
-    location: 'Cariló',
-    model: 'Nómade 520',
-    headline: 'LIBERTAD TOTAL',
-    pill: 'LISTOS PARA LA RUTA',
-  },
-  {
-    id: 't7',
-    image: 'https://images.unsplash.com/photo-1526772662000-3f88f10405ff?w=800&q=80&auto=format&fit=crop',
-    clientName: 'Lucas y Valeria',
-    location: 'La Plata',
-    model: 'Food Truck 4.5m',
+    image: '/uploads/foto_de_clientes/foto-cliente6.webp',
+    alt: 'Martín y Clara con su Nómade 520',
   },
 ];
 
@@ -187,40 +156,10 @@ export const TestimonialsSection: React.FC = () => {
                 {/* Photo */}
                 <img
                   src={item.image}
-                  alt={item.clientName}
+                  alt={item.alt}
                   className="w-full h-full object-cover group-hover/card:scale-108 transition-transform duration-700"
                   loading="lazy"
                 />
-
-                {/* Dark Vignette / Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/20" />
-
-                {/* Optional Headline overlay in center */}
-                {item.headline && (
-                  <div className="absolute inset-x-4 top-1/4 text-center space-y-2 z-10">
-                    <h3 className="font-['Bricolage_Grotesque'] font-black text-2xl sm:text-3xl text-white uppercase tracking-tight leading-none drop-shadow-md">
-                      {item.headline}
-                    </h3>
-                    {item.pill && (
-                      <span className="inline-block bg-[#38bdf8]/90 text-[#0c4a6e] font-black text-[10px] sm:text-xs px-3 py-1 rounded-full uppercase tracking-wider shadow-lg backdrop-blur-md">
-                        {item.pill}
-                      </span>
-                    )}
-                  </div>
-                )}
-
-                {/* Bottom Card Content */}
-                <div className="absolute bottom-0 inset-x-0 p-5 z-10 text-white space-y-1.5">
-                  {item.bottomBadge && (
-                    <div className="mb-2">
-                      <span className="inline-block bg-[#F0A845] text-[#14100A] font-extrabold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider shadow-md">
-                        {item.bottomBadge}
-                      </span>
-                    </div>
-                  )}
-
-           
-                </div>
               </div>
             ))}
           </div>

@@ -1,5 +1,29 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { motion, useInView, animate } from 'framer-motion';
 import { WHATSAPP_NUMBER } from '../data/mockData';
+
+// Componente auxiliar para hacer el efecto de "contar desde cero"
+const AnimatedCounter = ({ from = 0, to, prefix = "", duration = 2 }: { from?: number, to: number, prefix?: string, duration?: number }) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+  useEffect(() => {
+    if (isInView && ref.current) {
+      const controls = animate(from, to, {
+        duration: duration,
+        ease: "easeOut", // Empieza rápido y frena suave al llegar al final
+        onUpdate(value) {
+          if (ref.current) {
+            ref.current.textContent = `${prefix}${Math.round(value)}`;
+          }
+        }
+      });
+      return () => controls.stop();
+    }
+  }, [isInView, from, to, duration, prefix]);
+
+  return <span ref={ref}>{prefix}{from}</span>;
+};
 
 export const AboutSection: React.FC = () => {
   const mapQuery = encodeURIComponent('General Juan Madariaga, Buenos Aires, Argentina');
@@ -10,7 +34,7 @@ export const AboutSection: React.FC = () => {
 
   return (
     <section className="bg-[#FAF9F5] text-[#17130D] py-20 px-4 md:px-8 relative overflow-hidden border-y border-[#E8E5DC]">
-      {/* Decorative top vector graphic elements (Mountains, Sun, Trees, Coordinates) */}
+      {/* Decorative top vector graphic elements */}
       <div className="aria-hidden pointer-events-none absolute inset-0 opacity-25">
         <svg
           className="w-full h-full"
@@ -39,50 +63,66 @@ export const AboutSection: React.FC = () => {
           <path d="M0 580 C 400 540, 700 610, 1200 560" stroke="#E2D7C3" strokeWidth="1.5" />
           <path d="M0 620 C 300 590, 800 630, 1200 600" stroke="#ECE3D3" strokeWidth="1" />
         </svg>
-
-        {/* <span className="absolute top-44 right-12 font-mono text-[11px] tracking-[0.25em] text-[#B0A593]">
-          37°00' S · 57°08' W
-        </span>
-        <span className="absolute bottom-64 right-16 font-mono text-[11px] tracking-[0.25em] text-[#B0A593]">
-          37°00' S · 57°08' W
-        </span> */}
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto space-y-20">
-        {/* Top Centered Statement */}
-        <div className="text-center pt-4 pb-8 max-w-4xl mx-auto">
-          <h2 className="font-['Bricolage_Grotesque'] font-black text-4xl sm:text-6xl md:text-7xl uppercase tracking-tight text-[#17130D] leading-[0.98]">
+ {/* Top Centered Statement */}
+        <div className="text-center pt-4 pb-8 max-w-4xl mx-auto overflow-hidden">
+          <motion.h2 
+            initial={{ opacity: 0, y: 100 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ 
+              duration: 0.9, 
+              ease: [0.16, 1, 0.3, 1] // Curva de aceleración súper suave (estilo Apple)
+            }}
+            className="font-['Bricolage_Grotesque'] font-black text-4xl sm:text-6xl md:text-7xl uppercase tracking-tight text-[#17130D] leading-[0.98]"
+          >
             LA RUTA EMPIEZA DONDE TERMINA LA RUTINA.
-          </h2>
+          </motion.h2>
         </div>
 
         {/* History Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 lg:items-stretch">
+          
           {/* Left Text */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
             <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#C97F1E] font-bold block">
               NUESTRA HISTORIA
             </span>
             <h3 className="font-['Bricolage_Grotesque'] font-black text-3xl sm:text-5xl uppercase tracking-tight text-[#17130D] leading-[0.98]">
-              EMPEZÓ CON UN CHASIS Y UNAS GANAS DE ANDAR
+              Una empresa familiar
+              que acompaña
+              nuevos comienzos
             </h3>
 
             <div className="space-y-4 text-[#3A3328] text-base leading-relaxed pt-2 font-normal">
               <p>
-                Esto arrancó en un galpón de General Madariaga, soldando de noche después del laburo. La primera rodante la hicimos para nosotros, para escaparnos a la costa un fin de semana. Los vecinos la vieron y quisieron la suya.
+                Detrás de Rodantes Madariaga hay una familia que hace años trabaja acompañando a quienes sueñan con viajar o empezar un nuevo proyecto sobre ruedas.
+              </p>
+
+              <p>
+                Con el tiempo fuimos creciendo, incorporando nuevos modelos, sumando food trucks y casillas rodantes, pero sin perder nuestra forma de trabajar: escuchar a cada cliente, asesorarlo y ayudarlo a encontrar la unidad indicada.
+              </p>
+
+              <p>
+                Hoy seguimos estando del otro lado del teléfono, recibiendo a quienes nos visitan en Madariaga y acompañando cada entrega como si fuera la primera.
+              </p>
+
+              <p className="font-medium text-[#17130D]">
+                Porque más que vender una casilla rodante o un food truck, creemos que estamos ayudando a comenzar una nueva etapa.
               </p>
             </div>
           </div>
 
           {/* Right Image */}
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-[#E8E5DC] group bg-[#18140E]">
+            <div className="relative h-[400px] lg:h-full lg:min-h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl border border-[#E8E5DC] group bg-[#18140E]">
               <img
                 src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200&q=80&auto=format&fit=crop"
                 alt="Tent camper in the woods"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              {/* Optional badge */}
               <div className="absolute bottom-4 right-4 bg-black/80 backdrop-blur-md rounded-2xl p-2 border border-white/20 shadow-xl flex items-center gap-2 text-white">
                 <div className="w-8 h-8 rounded-full bg-[#F0A845] flex items-center justify-center font-black text-xs text-[#14100A]">
                   RM
@@ -98,9 +138,8 @@ export const AboutSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Metrics Row with faint mountain silhouettes background */}
+        {/* Metrics Row */}
         <div className="relative pt-10 pb-6 border-t border-[#ECE7DA]">
-          {/* Mountain Silhouettes */}
           <div className="aria-hidden pointer-events-none absolute left-0 right-0 bottom-0 h-24 opacity-15 overflow-hidden">
             <svg viewBox="0 0 1200 120" className="w-full h-full fill-[#A89B85]" preserveAspectRatio="none">
               <polygon points="0,120 120,40 240,120 380,20 520,120 700,30 880,120 1040,10 1200,120" />
@@ -108,32 +147,50 @@ export const AboutSection: React.FC = () => {
           </div>
 
           <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
-            <div>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.7, delay: 0 }}
+            >
               <p className="font-mono text-5xl sm:text-6xl font-extrabold text-[#C97F1E] tracking-tight">
-                +18
+                {/* ACÁ SE APLICA EL CONTADOR ANIMADO */}
+                <AnimatedCounter to={20} prefix="+" duration={2} />
               </p>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8A8175] font-bold mt-2">
-                AÑOS EN LA RUTA
+                AÑOS EN EL RUBRO
               </p>
-            </div>
+            </motion.div>
 
-            <div>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+            >
               <p className="font-mono text-5xl sm:text-6xl font-extrabold text-[#C97F1E] tracking-tight">
-                +430
+                {/* ACÁ SE APLICA EL CONTADOR ANIMADO */}
+                <AnimatedCounter to={50} prefix="+" duration={2.5} />
               </p>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8A8175] font-bold mt-2">
                 UNIDADES ENTREGADAS
               </p>
-            </div>
+            </motion.div>
 
-            <div>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+            >
               <p className="font-mono text-5xl sm:text-6xl font-extrabold text-[#C97F1E] tracking-tight">
-                100%
+                {/* ACÁ SE APLICA EL CONTADOR ANIMADO */}
+                <AnimatedCounter to={2} duration={1.5} />
               </p>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8A8175] font-bold mt-2">
-                PROBADAS EN RUTA
+                Generaciones al frente de la empresa
               </p>
-            </div>
+            </motion.div>
           </div>
         </div>
 

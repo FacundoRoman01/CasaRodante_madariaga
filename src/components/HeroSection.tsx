@@ -72,7 +72,7 @@ export const HeroSection: React.FC = () => {
 
           {/* Descripción */}
           <p className="text-[#E8DCC4] text-sm md:text-base max-w-md leading-relaxed pt-6 font-['Nunito_Sans']">
-            Fabricamos y vendemos en Madariaga. Cerramos todo por WhatsApp, como debe ser.
+            Entregamos unidades listas para salir a la ruta o poner en marcha tu negocio
           </p>
 
           {/* Botones */}

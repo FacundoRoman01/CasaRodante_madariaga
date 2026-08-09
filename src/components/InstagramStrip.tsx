@@ -40,7 +40,7 @@ export const InstagramStrip: React.FC = () => {
     <section className="bg-[#F8F7F4] border-t border-[#E8E5DC]">
       {/* Top Banner */}
       <a
-        href="https://instagram.com"
+        href="https://www.instagram.com/rodantesmadariaga"
         target="_blank"
         rel="noopener noreferrer"
         className="flex items-center justify-center gap-2.5 py-4 px-4 text-[#C97F1E] hover:text-[#A66412] transition-colors"
@@ -58,7 +58,7 @@ export const InstagramStrip: React.FC = () => {
         {instagramPhotos.map((photo) => (
           <a
             key={photo.id}
-            href="https://instagram.com"
+            href="https://www.instagram.com/rodantesmadariaga"
             target="_blank"
             rel="noopener noreferrer"
             className="group relative aspect-square overflow-hidden bg-[#1A1610] block"
