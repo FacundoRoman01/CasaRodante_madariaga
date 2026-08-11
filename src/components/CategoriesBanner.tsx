@@ -31,7 +31,7 @@ export const CategoriesBanner: React.FC<CategoriesBannerProps> = ({ onTypeSelect
             RODANTES
           </h2>
           <p className="text-[#E8DCC4] text-sm md:text-base mt-4 font-['Nunito_Sans']">
-            Para viajar con lo tuyo a cuestas.
+            Tu próxima aventura sobre ruedas.
           </p>
           {/* Flecha indicadora animada */}
           <div className="mt-4 text-[#F0A845] text-2xl transform group-hover:translate-x-3 transition-transform duration-300">

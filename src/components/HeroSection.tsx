@@ -153,7 +153,7 @@ export const HeroSection: React.FC = () => {
             }}
             className="flex flex-wrap items-center gap-4 pt-6"
           >
-            <Link
+            {/* <Link
               to="/catalogo"
               className="bg-[#F0A845] hover:bg-[#E0983A] text-[#14100A] font-extrabold text-sm md:text-base px-8 py-3.5 rounded-full transition-all shadow-lg hover:scale-105"
             >
@@ -167,7 +167,7 @@ export const HeroSection: React.FC = () => {
               className="bg-[#25D366] hover:bg-[#20bd5a] text-[#0C0A06] font-bold text-sm md:text-base px-8 py-3.5 rounded-full transition-all shadow-lg"
             >
               Consulta Directa
-            </a>
+            </a> */}
           </motion.div>
 
         </motion.div>

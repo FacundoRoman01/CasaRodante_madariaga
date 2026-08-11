@@ -134,17 +134,7 @@ export const AboutSection: React.FC = () => {
                 alt="Tent camper in the woods"
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute bottom-4 right-4 bg-black/80 backdrop-blur-md rounded-2xl p-2 border border-white/20 shadow-xl flex items-center gap-2 text-white">
-                <div className="w-8 h-8 rounded-full bg-[#F0A845] flex items-center justify-center font-black text-xs text-[#14100A]">
-                  RM
-                </div>
-                <div className="pr-2">
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#F0A845]">
-                    RODANTES MADARIAGA
-                  </p>
-                  <p className="text-[9px] text-gray-300">Taller Artesanal</p>
-                </div>
-              </div>
+  
             </div>
           </div>
         </div>
