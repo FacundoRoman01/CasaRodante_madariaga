@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, useInView, animate } from 'framer-motion';
 import { WHATSAPP_NUMBER } from '../data/mockData';
+import { pushToDataLayer } from '../utils/analytics';
 
 // Componente auxiliar para hacer el efecto de "contar desde cero"
 const AnimatedCounter = ({ from = 0, to, prefix = "", duration = 2 }: { from?: number, to: number, prefix?: string, duration?: number }) => {
@@ -26,11 +27,20 @@ const AnimatedCounter = ({ from = 0, to, prefix = "", duration = 2 }: { from?: n
 };
 
 export const AboutSection: React.FC = () => {
-  const mapQuery = encodeURIComponent('General Juan Madariaga, Buenos Aires, Argentina');
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+  // ACÁ ESTÁ EL CAMBIO: URL directa al mapa que pasaste
+  const googleMapsUrl = 'https://maps.app.goo.gl/acdx3g5jVz2mDnhKA';
+  
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     'Hola! Quisiera coordinar una visita al taller en General Madariaga.'
   )}`;
+
+  // Función para rastrear clics en los botones de esta sección
+  const handleCTAClick = (location: string) => {
+    pushToDataLayer('cta_click', {
+      cta_location: 'about_section',
+      cta_text: location === 'maps' ? 'Abrir en Google Maps' : 'Coordinar una visita',
+    });
+  };
 
   return (
     <section className="bg-[#FAF9F5] text-[#17130D] py-20 px-4 md:px-8 relative overflow-hidden border-y border-[#E8E5DC]">
@@ -66,7 +76,7 @@ export const AboutSection: React.FC = () => {
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto space-y-20">
- {/* Top Centered Statement */}
+        {/* Top Centered Statement */}
         <div className="text-center pt-4 pb-8 max-w-4xl mx-auto overflow-hidden">
           <motion.h2 
             initial={{ opacity: 0, y: 100 }}
@@ -119,7 +129,8 @@ export const AboutSection: React.FC = () => {
           <div className="lg:col-span-6">
             <div className="relative h-[400px] lg:h-full lg:min-h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl border border-[#E8E5DC] group bg-[#18140E]">
               <img
-                src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200&q=80&auto=format&fit=crop"
+                src="/uploads/foto_nuestra_historia.webp"
+                loading="lazy"
                 alt="Tent camper in the woods"
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
@@ -215,6 +226,7 @@ export const AboutSection: React.FC = () => {
                 href={googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => handleCTAClick('maps')}
                 className="inline-flex items-center gap-2 bg-[#556358] hover:bg-[#445047] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition-all duration-300 shadow-md"
               >
                 <span>📍</span>
@@ -225,6 +237,7 @@ export const AboutSection: React.FC = () => {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => handleCTAClick('whatsapp')}
                 className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20BD5A] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition-all duration-300 shadow-md"
               >
                 <span className="w-2 h-2 rounded-full bg-white animate-pulse" />

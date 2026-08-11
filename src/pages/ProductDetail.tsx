@@ -1,5 +1,6 @@
 // src/pages/ProductDetail.tsx
-import React, { useEffect, useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
+
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { PRODUCTS, WHATSAPP_NUMBER } from '../data/mockData';
 import { ProductCard } from '../components/ProductCard';
@@ -67,6 +68,17 @@ export const ProductDetail: React.FC = () => {
     (p) => p.id !== product.id && p.type === product.type
   ).slice(0, 4);
 
+
+
+const carouselRef = useRef<HTMLDivElement>(null); // También le decimos a TS que esto será un div
+
+  // Le agregamos el tipo 'left' | 'right' a la variable direction
+  const scrollCarousel = (direction: 'left' | 'right') => {
+    if (carouselRef.current) {
+      const scrollAmount = direction === 'left' ? -320 : 320;
+      carouselRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    }
+  };
   return (
     <main className="pt-24 pb-20 px-4 md:px-8 max-w-7xl mx-auto">
       {/* Back Breadcrumb */}
@@ -82,11 +94,16 @@ export const ProductDetail: React.FC = () => {
       {/* Main Grid: Gallery + Hero Info */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-20">
         {/* Left: Main Image Gallery Card with Vertical Thumbnails */}
+        {/* Left: Main Image Gallery Card with Vertical Thumbnails */}
         <div className="lg:col-span-7">
-          <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-[#18140E] border border-[#E6E3DB] shadow-lg group">
+          
+          {/* DINÁMICO: aspect-[3/4] para móvil (más alto), lg:aspect-[4/3] para desktop */}
+          <div className="relative aspect-[3/4] lg:aspect-[4/3] rounded-3xl overflow-hidden bg-[#18140E] border border-[#E6E3DB] shadow-lg group">
+            
             <img
               src={product.images[activeImgIndex]}
               alt={product.name}
+              // No usamos lazy aquí porque es la imagen principal y debe cargar rápido.
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in"
               onClick={() => setLightboxOpen(true)}
             />
@@ -103,7 +120,7 @@ export const ProductDetail: React.FC = () => {
                       : 'border-white/50 opacity-80 hover:opacity-100 hover:border-white'
                   }`}
                 >
-                  <img src={img} alt="" className="w-full h-full object-cover" />
+                  <img src={img} alt="" loading="lazy" className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>
@@ -199,50 +216,52 @@ export const ProductDetail: React.FC = () => {
 
       {/* DINÁMICO: Included Equipment Section */}
       {product.equipment && product.equipment.length > 0 && (
-        <section className="my-24">
-          <div className="mb-8">
+<section className="my-24 max-w-5xl mx-auto px-4 md:px-0">
+          <div className="mb-12">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#C97F1E] font-bold mb-1 block">
               EQUIPAMIENTO
             </span>
             <h2 className="font-['Bricolage_Grotesque'] font-black text-3xl sm:text-5xl uppercase text-[#17130D] mb-2 tracking-tight">
-              TODO LO QUE TRAE, DE UN VISTAZO
+              ¿Qué incluye esta unidad?
             </h2>
             <p className="text-[#8A8175] text-sm sm:text-base font-light">
               Mientras bajás, se despliega todo lo que incluye esta unidad.
             </p>
           </div>
 
-          <div className="bg-[#18140E] border border-[#2B251B] rounded-3xl p-6 sm:p-12 text-[#F5EBD8] shadow-2xl relative overflow-hidden max-w-5xl mx-auto">
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#F0A845] font-bold mb-8 block">
-              EQUIPAMIENTO INCLUIDO
-            </span>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-12">
-              {product.equipment.map((item, index) => (
-                <div key={index} className="flex items-center gap-4 pb-4 border-b border-[#2C251A]">
-                  <div className="w-10 h-10 rounded-xl bg-[#261F16] border border-[#3A3022] text-[#F0A845] flex items-center justify-center text-lg flex-shrink-0">
-                    {item.icon}
-                  </div>
-                  <span className="font-['Bricolage_Grotesque'] font-bold text-lg text-[#F5EBD8]">
-                    {item.label}
-                  </span>
+          {/* Grid limpio: sin fondos oscuros, sin bordes y con más espacio vertical */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-8 gap-x-12">
+            {product.equipment.map((item, index) => (
+              <div key={index} className="flex items-center gap-4">
+                
+                {/* Ícono libre: sin caja de fondo, en color verde oscuro estilo forest */}
+                <div className="text-[#1A4331] flex items-center justify-center text-2xl flex-shrink-0">
+                  {item.icon}
                 </div>
-              ))}
-            </div>
+                
+                {/* Texto oscuro para que contraste con el fondo claro de la página */}
+                <span className="font-['Bricolage_Grotesque'] font-bold text-lg text-[#17130D]">
+                  {item.label}
+                </span>
+                
+              </div>
+            ))}
           </div>
         </section>
       )}
 
       {/* Final Contact & WhatsApp CTA Section */}
-      <section className="relative bg-[#0C0A06] text-white py-24 px-4 my-24 -mx-4 md:-mx-8 overflow-hidden border-t border-[#1F1B12]">
-        {/* Background image & gradient overlay */}
-        <div className="absolute inset-0 pointer-events-none opacity-25 mix-blend-luminosity">
+     <section className="relative bg-[#0C0A06] py-24 px-4 my-24 -mx-4 md:-mx-8 overflow-hidden border-t border-[#1F1B12]">
+        {/* Background image & dark overlay */}
+        <div className="absolute inset-0 pointer-events-none">
           <img
             src={product.images[0]}
+            loading="lazy"
             alt=""
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0C0A06] via-[#0C0A06]/75 to-[#0C0A06]" />
+          {/* Capa oscura al 80% que oscurece la foto para leer el texto, PERO mantiene los colores originales */}
+          <div className="absolute inset-0 bg-[#0C0A06]/60" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
@@ -251,7 +270,7 @@ export const ProductDetail: React.FC = () => {
           </span>
 
           <h2 className="font-['Bricolage_Grotesque'] font-black text-3xl sm:text-5xl md:text-6xl uppercase text-[#F5EBD8] tracking-tight leading-tight">
-            ¿TE LA IMAGINÁS EN TU PRÓXIMA SALIDA?
+            El próximo paso es conocerla
           </h2>
 
           <p className="text-[#C9C0B2] text-base sm:text-lg max-w-xl mx-auto font-light leading-relaxed">
@@ -266,8 +285,8 @@ export const ProductDetail: React.FC = () => {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={handleWhatsAppClick} // <-- AÑADIR ESTA LÍNEA
-              className="bg-[#25D366] hover:bg-[#20BD5A] text-white font-extrabold text-base py-4 px-8 rounded-full shadow-2xl inline-flex items-center justify-center gap-3 w-full sm:w-[340px] transition-transform hover:scale-105"
+              onClick={handleWhatsAppClick}
+              className="bg-[#25D366] hover:bg-[#20BD5A] text-[#0C0A06] font-extrabold text-base py-4 px-8 rounded-full shadow-2xl inline-flex items-center justify-center gap-3 w-full sm:w-[340px] transition-transform hover:scale-105"
             >
               <span className="text-xl">💬</span>
               <span>Consultar por WhatsApp</span>
@@ -275,7 +294,7 @@ export const ProductDetail: React.FC = () => {
           </div>
 
           {/* Divider */}
-          <div className="font-mono text-xs text-[#7A7163] uppercase tracking-[0.25em] pt-8 pb-2">
+          <div className="font-mono text-xs text-[#C9C0B2] uppercase tracking-[0.25em] pt-8 pb-2">
             — O DEJANOS TUS DATOS —
           </div>
 
@@ -288,16 +307,48 @@ export const ProductDetail: React.FC = () => {
         </div>
       </section>
 
-      {/* Related Products */}
+{/* Related Products */}
       {relatedProducts.length > 0 && (
-        <section className="pt-8">
+        <section className="pt-8 overflow-hidden">
           <h2 className="font-['Bricolage_Grotesque'] font-black text-2xl sm:text-4xl uppercase text-[#17130D] mb-8 tracking-tight">
             OTROS MODELOS QUE TE PUEDEN GUSTAR
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {relatedProducts.map((rel) => (
-              <ProductCard key={rel.id} product={rel} />
-            ))}
+          
+          <div className="relative group">
+            
+            {/* Flecha Izquierda ajustada */}
+            <button 
+              onClick={() => scrollCarousel('left')}
+              className="absolute left-0 top-[35%] -translate-y-1/2 -translate-x-2 md:-translate-x-4 z-10 bg-white/95 border border-[#ECEAE2] shadow-xl text-[#17130D] w-10 h-10 rounded-full flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all hover:bg-[#FAF9F5] hover:scale-110"
+              aria-label="Desplazar a la izquierda"
+            >
+              &#10094;
+            </button>
+
+            {/* Contenedor Flex */}
+            <div 
+              ref={carouselRef}
+              className="flex overflow-x-auto gap-4 sm:gap-6 pb-6 snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            >
+              {relatedProducts.map((rel) => (
+                <div 
+                  key={rel.id} 
+                  className="w-[85vw] max-w-[320px] shrink-0 snap-start"
+                >
+                  <ProductCard product={rel} />
+                </div>
+              ))}
+            </div>
+
+            {/* Flecha Derecha ajustada */}
+            <button 
+              onClick={() => scrollCarousel('right')}
+              className="absolute right-0 top-[35%] -translate-y-1/2 translate-x-2 md:translate-x-4 z-10 bg-white/95 border border-[#ECEAE2] shadow-xl text-[#17130D] w-10 h-10 rounded-full flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all hover:bg-[#FAF9F5] hover:scale-110"
+              aria-label="Desplazar a la derecha"
+            >
+              &#10095;
+            </button>
+            
           </div>
         </section>
       )}
@@ -306,21 +357,61 @@ export const ProductDetail: React.FC = () => {
       {lightboxOpen && (
         <div
           onClick={() => setLightboxOpen(false)}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out"
+          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex items-center justify-center p-4 md:p-8 cursor-zoom-out"
         >
-          <img
-            src={product.images[activeImgIndex]}
-            alt={product.name}
-            className="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-2xl"
-          />
+          {/* Contenedor relativo para posicionar la imagen, flechas y contador */}
+          <div 
+            onClick={(e) => e.stopPropagation()} 
+            className="relative flex items-center justify-center w-full max-w-6xl h-full max-h-[90vh] cursor-default"
+          >
+            {/* Imagen central */}
+            <img
+              src={product.images[activeImgIndex]}
+              alt={product.name}
+              className="max-w-full max-h-full object-contain rounded-2xl shadow-2xl select-none"
+            />
+
+            {/* Flecha Izquierda */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setActiveImgIndex((prev) => (prev === 0 ? product.images.length - 1 : prev - 1));
+              }}
+              className="absolute left-2 md:-left-4 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/80 text-white w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center text-xl md:text-2xl transition-all z-50 shadow-lg"
+              aria-label="Imagen anterior"
+            >
+              &#10094;
+            </button>
+
+            {/* Flecha Derecha */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setActiveImgIndex((prev) => (prev === product.images.length - 1 ? 0 : prev + 1));
+              }}
+              className="absolute right-2 md:-right-4 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/80 text-white w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center text-xl md:text-2xl transition-all z-50 shadow-lg"
+              aria-label="Siguiente imagen"
+            >
+              &#10095;
+            </button>
+
+            {/* Contador de Imágenes */}
+            <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-white/90 font-mono text-sm tracking-widest bg-black/50 px-4 py-1.5 rounded-full z-50 backdrop-blur-md">
+              {activeImgIndex + 1} / {product.images.length}
+            </div>
+          </div>
+
+          {/* Botón de Cerrar */}
           <button
             onClick={() => setLightboxOpen(false)}
-            className="absolute top-6 right-6 text-white font-mono text-lg bg-white/20 w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/30"
+            className="absolute top-4 right-4 md:top-8 md:right-8 text-white font-mono text-xl bg-white/10 w-12 h-12 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors cursor-pointer z-50 backdrop-blur-md"
+            aria-label="Cerrar modal"
           >
             ✕
           </button>
         </div>
       )}
+      
     </main>
   );
 };

@@ -34,7 +34,7 @@ export const PRODUCTS: Product[] = [
       '/uploads/casillarodante_2_5_metros/casilla-5b.webp',
 
     ],
-    youtubeVideoId: 'L_jWHffIx5E', // Reemplazar por el ID real de YouTube
+    youtubeVideoId: '', // Reemplazar por el ID real de YouTube
     highlights: [
       { icon: '⭐', text: 'Diseño compacto y liviano ideal para 2 personas' },
       { icon: '💧', text: 'Autonomía con tanques de aguas blancas y grises' }
@@ -79,7 +79,7 @@ export const PRODUCTS: Product[] = [
       '/uploads/casilla_rodante_3.50mts_puerta lateral/casilla-7d.webp',
       '/uploads/casilla_rodante_3.50mts_puerta lateral/casilla-7f.webp',
     ],
-    youtubeVideoId: 'L_jWHffIx5E', // Reemplazar por el ID real de YouTube
+    youtubeVideoId: '', // Reemplazar por el ID real de YouTube
     highlights: [
       { icon: '👨‍👩‍👧‍👦', text: 'Espacio optimizado para 4 personas' },
       { icon: '💧', text: 'Gran autonomía con tanque de 80L' }

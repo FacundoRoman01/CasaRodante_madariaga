@@ -11,22 +11,28 @@ export const Catalog: React.FC = () => {
 
   const [filters, setFilters] = useState<FilterState>({
     type: initialType,
-    priceMax: 23900000, // Ajustá esto según los precios reales de las rodantes
+    priceMax: 23900000, 
     capacityMin: 0,
     bedsMin: 0,
     status: 'todos',
   });
 
+  // Efecto para escuchar si el usuario usa los botones de "atrás/adelante" del navegador
   useEffect(() => {
     const urlType = searchParams.get('tipo') as ProductType;
     if (urlType && urlType !== filters.type) {
-      setFilters((prev: any) => ({ ...prev, type: urlType }));
+      setFilters((prev) => ({ ...prev, type: urlType }));
     }
-  }, [searchParams]);
+  }, [searchParams, filters.type]);
 
   const handleFilterChange = (newFilters: FilterState) => {
     setFilters(newFilters);
-    setSearchParams({ tipo: newFilters.type });
+    
+    // CORRECCIÓN: Solo disparamos la navegación si el "tipo" realmente cambió
+    const currentUrlType = searchParams.get('tipo');
+    if (newFilters.type !== currentUrlType) {
+      setSearchParams({ tipo: newFilters.type });
+    }
   };
 
   const handleClearFilters = () => {

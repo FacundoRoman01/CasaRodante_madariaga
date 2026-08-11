@@ -5,33 +5,33 @@ export const InstagramStrip: React.FC = () => {
   const instagramPhotos = [
     {
       id: 1,
-      image: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=80&auto=format&fit=crop',
+      image: '/uploads/Casilla_rodante_3mts/casilla-3.webp',
       alt: 'Camping al amanecer',
     },
     {
       id: 2,
-      image: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=600&q=80&auto=format&fit=crop',
+      image: '/uploads/Casilla-rodante-5-20mts-Full/casilla-1.webp',
       alt: 'Vista desde la casilla rodante',
     },
     {
       id: 3,
-      image: 'https://images.unsplash.com/photo-1537225228614-56cc3556d7ed?w=600&q=80&auto=format&fit=crop',
+      image: '/uploads/food-truck-4-80mts/foodtruck-2a.webp',
       alt: 'Casilla rodante en la naturaleza',
     },
     {
       id: 4,
-      image: 'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=600&q=80&auto=format&fit=crop',
+      image: '/uploads/mini_casilla_rodante/casilla-4.webp',
       alt: 'Atardecer en la ruta',
       hasIcon: false,
     },
     {
       id: 5,
-      image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&q=80&auto=format&fit=crop',
+      image: '/uploads/casilla_rodante_3.50mts_puerta lateral/casilla-7e.webp',
       alt: 'Sendero en el bosque',
     },
     {
       id: 6,
-      image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&q=80&auto=format&fit=crop',
+      image: '/uploads/food-truck-4mts/foodtruck-3.webp',
       alt: 'Noche estrellada en las montañas',
     },
   ];
@@ -66,6 +66,7 @@ export const InstagramStrip: React.FC = () => {
             <img
               src={photo.image}
               alt={photo.alt}
+              loading="lazy"
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90 group-hover:opacity-100"
             />
             {/* Dark overlay on hover */}

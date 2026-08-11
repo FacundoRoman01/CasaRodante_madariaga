@@ -15,25 +15,25 @@ export const ExperienceSection: React.FC = () => {
   const cards = [
     {
       id: '01',
-      title: 'DESPERTAR FRENTE AL MAR',
-      subtitle: 'Abrir la puerta y que la primera vista sea el agua.',
-      image: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=800&q=80&auto=format&fit=crop',
+      title: 'CONFORT EN MEDIO DE LA NADA',
+      subtitle: 'Diseñadas para que frenes a disfrutar donde la vista realmentate lo valga',
+      image: '/uploads/fotos_genericas/imagen_generica6.webp',
       align: 'md:self-start md:ml-12 mx-auto',
       rotate: '-rotate-2',
     },
     {
       id: '02',
-      title: 'FOGÓN EN EL BOSQUE',
-      subtitle: 'El olor a leña y el silencio entre los árboles.',
-      image: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=800&q=80&auto=format&fit=crop',
+      title: 'EL VIAJE RECIÉN EMPIEZA',
+      subtitle: 'llevá tu casa a cuestas, elegi tu propio rumbo y disfruta de cada kilómetro del camino.',
+      image: '/uploads/fotos_genericas/imagen_generica7.webp',
       align: 'md:self-center mx-auto',
       rotate: 'rotate-2',
     },
     {
       id: '03',
-      title: 'MATES VIENDO EL ATARDECER',
-      subtitle: 'Ese rato en que el día afloja y no hay apuro.',
-      image: 'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=800&q=80&auto=format&fit=crop',
+      title: 'LA PAUSA PERFECTA',
+      subtitle: 'Ese rato sin apuros donde te das cuenta de que llevar tu propia comidadad a todas partes fue la mejor decisión.',
+      image: '/uploads/fotos_genericas/imagen_generica8.webp',
       align: 'md:self-end md:mr-12 mx-auto',
       rotate: '-rotate-1',
     },
@@ -50,7 +50,7 @@ export const ExperienceSection: React.FC = () => {
       {/* Background Image / Gradient - CORREGIDO PARA MOSTRAR COLOR */}
       <div className="absolute inset-0 pointer-events-none z-0">
         <img
-          src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1800&q=80&auto=format&fit=crop"
+          src="/uploads/fotos_genericas/imagen_generica2.webp"
           alt="Atardecer"
           className="w-full h-full object-cover opacity-60"
         />
@@ -69,7 +69,7 @@ export const ExperienceSection: React.FC = () => {
           className="max-w-3xl space-y-6"
         >
           <h2 className="font-['Bricolage_Grotesque'] font-black text-4xl sm:text-6xl md:text-7xl uppercase tracking-tight leading-[0.95]">
-            <span className="text-[#F5EBD8] block">No es una casilla rodante.</span>
+            <span className="text-[#F5EBD8] block">No es solo una casilla rodante.</span>
             <span className="text-[#F0A845] block mt-1">Es otra manera de vivir.</span>
           </h2>
           <p className="text-[#E8DCC4] text-base md:text-xl leading-relaxed max-w-2xl font-light">
@@ -122,6 +122,7 @@ export const ExperienceSection: React.FC = () => {
                   <img
                     src={card.image}
                     alt={card.title}
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />

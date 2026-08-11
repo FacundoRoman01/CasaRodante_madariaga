@@ -119,7 +119,7 @@ export const TestimonialsSection: React.FC = () => {
           </div>
 
           {/* Navigation Controls Left / Right */}
-          <button
+          {/* <button
             onClick={() => handleManualScroll('left')}
             aria-label="Anterior"
             className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-[#17130D] shadow-xl border border-[#E8E5DC] flex items-center justify-center transition-all hover:scale-110 active:scale-95"
@@ -132,7 +132,7 @@ export const TestimonialsSection: React.FC = () => {
             className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-[#17130D] shadow-xl border border-[#E8E5DC] flex items-center justify-center transition-all hover:scale-110 active:scale-95"
           >
             ›
-          </button>
+          </button> */}
 
           {/* Fade gradient edges */}
           <div className="pointer-events-none absolute top-0 bottom-0 left-0 w-12 sm:w-20 bg-gradient-to-r from-[#FAF9F5] to-transparent z-10" />

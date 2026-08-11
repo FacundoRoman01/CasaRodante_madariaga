@@ -71,11 +71,15 @@ export const Header: React.FC = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#F7F7F5]/85 backdrop-blur-md border-b border-[#E6E3DB] transition-all">
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-3 flex items-center justify-between">
-       {/* Logo */}
+ {/* Logo */}
         <Link 
           to="/" 
           className="flex items-center gap-3 group"
-          onClick={() => pushToDataLayer('navigation_click', { menu_item: 'Logo', link_url: '/' })}
+          onClick={() => {
+            pushToDataLayer('navigation_click', { menu_item: 'Logo', link_url: '/' });
+            // Hace el scroll suave hacia arriba cuando se hace clic en el logo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
         >
           <img
             src="/uploads/logo_rodantes.webp" 
