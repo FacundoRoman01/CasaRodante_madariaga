@@ -15,7 +15,7 @@ export const CategoriesBanner: React.FC<CategoriesBannerProps> = ({ onTypeSelect
         className="relative min-h-[50vh] md:min-h-[650px] overflow-hidden cursor-pointer group border-b md:border-b-0 md:border-r border-black"
       >
         <img
-          src="assets/casa-rodante-casas.jpg"
+          src="/uploads/fotos_genericas/imagen_generica_casas.webp" // Ejemplo de ruta corregida
           alt="Casillas Rodantes"
           className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
           onError={(e) => {
@@ -46,7 +46,7 @@ export const CategoriesBanner: React.FC<CategoriesBannerProps> = ({ onTypeSelect
         className="relative min-h-[50vh] md:min-h-[650px] overflow-hidden cursor-pointer group"
       >
         <img
-          src="assets/foodtruck-food.jpg"
+          src="/uploads/fotos_genericas/imagen_generica_foodtrucks.webp" // Ejemplo de ruta corregida
           alt="Food Trucks"
           className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
           onError={(e) => {
