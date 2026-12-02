@@ -29,7 +29,7 @@ export const ProductDetail: React.FC = () => {
       document.title = `${product.name} | Rodantes Madariaga`;
 
       pushToDataLayer('view_item', {
-        currency: 'USD',
+        currency: 'ARS',
         value: product.price,
         items: [
           {
@@ -148,7 +148,7 @@ const carouselRef = useRef<HTMLDivElement>(null); // También le decimos a TS qu
               {product.name}
             </h1>
             <p className="font-['Nunito_Sans'] font-black text-3xl sm:text-4xl text-[#C2661C] mb-4">
-              USD {product.price.toLocaleString('es-AR')}
+              ARS {product.price.toLocaleString('es-AR')}
             </p>
           </div>
 
@@ -266,7 +266,7 @@ const carouselRef = useRef<HTMLDivElement>(null); // También le decimos a TS qu
 
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#F0A845] font-bold block">
-            {product.name.toUpperCase()} · USD {product.price.toLocaleString('es-AR')}
+            {product.name.toUpperCase()} · ARS {product.price.toLocaleString('es-AR')}
           </span>
 
           <h2 className="font-['Bricolage_Grotesque'] font-black text-3xl sm:text-5xl md:text-6xl uppercase text-[#F5EBD8] tracking-tight leading-tight">
@@ -281,7 +281,7 @@ const carouselRef = useRef<HTMLDivElement>(null); // También le decimos a TS qu
           <div className="pt-2">
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                `Hola! Quisiera consultar por el modelo ${product.name} (USD ${product.price}).`
+                `Hola! Quisiera consultar por el modelo ${product.name} (ARS ${product.price}).`
               )}`}
               target="_blank"
               rel="noopener noreferrer"

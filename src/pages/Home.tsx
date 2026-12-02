@@ -59,24 +59,24 @@ export const Home: React.FC = () => {
 
       <Suspense fallback={<LoadingFallback />}>
         {/* General Contact Lead Form */}
-        <section className="relative text-white py-24 px-4 overflow-hidden border-t border-[#1F1B12]">
+        {/* <section className="relative text-white py-24 px-4 overflow-hidden border-t border-[#1F1B12]">
 
-          {/* 1. IMAGEN DE FONDO */}
+         
           <img
-            src="/uploads/fotos_genericas/imagen_generica1.webp" // Reemplazá con la ruta de tu foto
+            src="/uploads/fotos_genericas/imagen_generica1.webp" 
             alt="Fondo de contacto"
             className="absolute inset-0 w-full h-full object-cover"
           />
 
-          {/* 2. OVERLAY / CAPA OSCURA (Fundamental para que resalte el texto del formulario) */}
+          
           <div className="absolute inset-0 bg-[#0C0A06]/80 backdrop-blur-[2px]" />
 
-          {/* 3. CONTENIDO PRINCIPAL */}
+        
           <div className="relative z-10 max-w-4xl mx-auto">
             <ContactForm />
           </div>
 
-        </section>
+        </section> */}
       </Suspense>
     </main>
   );

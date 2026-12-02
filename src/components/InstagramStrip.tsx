@@ -26,7 +26,7 @@ export const InstagramStrip: React.FC = () => {
     },
     {
       id: 5,
-      image: '/uploads/casilla_rodante_3.50mts_puerta lateral/casilla-7e.webp',
+      image: '/uploads/casilla_rodante_3.50mts_puerta lateral/casillarodante_3.5mts_a.webp',
       alt: 'Sendero en el bosque',
     },
     {

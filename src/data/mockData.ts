@@ -1,7 +1,7 @@
 
 import { Product } from '../types';
 
-export const WHATSAPP_NUMBER = '5492267554433';
+export const WHATSAPP_NUMBER = '5492267468745';
 
 export const PRODUCTS: Product[] = [
   {
@@ -51,7 +51,7 @@ export const PRODUCTS: Product[] = [
     id: 'modelo-350', // Podés cambiarlo por el nombre real del modelo
     type: 'casas',
     name: 'Modelo 3.50m', // Podés actualizar este nombre
-    price: 7800000,
+    price: 8400000,
     status: 'nuevo',
     year: 2024,
     length: 3.5,
@@ -72,12 +72,17 @@ export const PRODUCTS: Product[] = [
       'Viene equipada con todo lo necesario para salir: cama matrimonial más dos camas individuales, anafe doble hornalla, inodoro químico y una excelente autonomía gracias a su tanque de aguas blancas de 80 litros.'
     ],
     images: [
-      '/uploads/casilla_rodante_3.50mts_puerta lateral/casilla-7e.webp',
-      '/uploads/casilla_rodante_3.50mts_puerta lateral/casilla-7.webp',
-      '/uploads/casilla_rodante_3.50mts_puerta lateral/casilla-7b.webp',
-      '/uploads/casilla_rodante_3.50mts_puerta lateral/casilla-7c.webp',
-      '/uploads/casilla_rodante_3.50mts_puerta lateral/casilla-7d.webp',
-      '/uploads/casilla_rodante_3.50mts_puerta lateral/casilla-7f.webp',
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casillarodante_3.5mts_a.webp',
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casillarodante_3.5mts_b.webp',
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casillarodante_3.5mts_c.webp',
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casillarodante_3.5mts_d.webp',
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casillarodante_3.5mts_e.webp',
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casillarodante_3.5mts_f.webp',
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casillarodante_3.5mts_g.webp',
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casillarodante_3.5mts_h.webp',
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casillarodante_3.5mts_i.webp',
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casillarodante_3.5mts_j.webp',
+      '/uploads/casilla_rodante_3.50mts_puerta lateral/casillarodante_3.5mts_k.webp',
     ],
     youtubeVideoId: '', // Reemplazar por el ID real de YouTube
     highlights: [
@@ -96,7 +101,7 @@ export const PRODUCTS: Product[] = [
     id: 'modelo-350-b', // Podés ajustar este ID según necesites
     type: 'casas',
     name: 'Modelo 3.50m', // Podés actualizar este nombre
-    price: 7800000,
+    price: 8400000,
     status: 'nuevo', // Lo pasé a 'nuevo', cambialo a 'usado' si es de segunda mano
     year: 2024,
     length: 3.5,
@@ -139,7 +144,7 @@ export const PRODUCTS: Product[] = [
     id: 'modelo-300', // Podés ajustar este ID
     type: 'casas',
     name: 'Modelo 3.00m', // Podés actualizar este nombre
-    price: 6900000,
+    price: 7200000,
     status: 'nuevo',
     year: 2024,
     length: 3.0,
@@ -278,9 +283,9 @@ export const PRODUCTS: Product[] = [
 
   {
     id: 'modelo-520', // Podés ajustarlo a tu nomenclatura
-    type: 'casas', 
+    type: 'casas',
     name: 'Modelo 5.20m', // Podés actualizar este nombre
-    price: 12200000,
+    price: 13200000,
     status: 'nuevo',
     year: 2024,
     length: 5.2,
@@ -318,13 +323,13 @@ export const PRODUCTS: Product[] = [
       { icon: '💧', label: 'Tanque 80L de aguas blancas' },
       { icon: '🚰', label: 'Tanque de aguas grises' }
     ]
-},
+  },
 
-{
+  {
     id: 'modelo-400', // Podés ajustarlo a tu nomenclatura
-    type: 'casas', 
+    type: 'casas',
     name: 'Modelo 4.00m', // Podés actualizar este nombre
-    price: 8800000,
+    price: 9450000,
     status: 'nuevo',
     year: 2024,
     length: 4.0,
@@ -345,12 +350,18 @@ export const PRODUCTS: Product[] = [
       'Viene con todo el equipamiento estándar que necesitás para arrancar tu viaje: cama matrimonial, dos camas individuales, anafe doble hornalla, inodoro químico y sistema de tanques para aguas blancas y grises.'
     ],
     images: [
-      '/uploads/casilla-rodante-4mts-para-4-personas/casilla-2.webp',
-      '/uploads/casilla-rodante-4mts-para-4-personas/casilla-2a.webp',
-      '/uploads/casilla-rodante-4mts-para-4-personas/casilla-2b.webp',
-      '/uploads/casilla-rodante-4mts-para-4-personas/casilla-2d.webp',
-      '/uploads/casilla-rodante-4mts-para-4-personas/casilla-2e.webp',
-      '/uploads/casilla-rodante-4mts-para-4-personas/casilla-2f.webp'
+      '/uploads/casilla-rodante-4mts-para-4-personas/casillarodante_4mts_a.webp',
+      '/uploads/casilla-rodante-4mts-para-4-personas/casillarodante_4mts_b.webp',
+      '/uploads/casilla-rodante-4mts-para-4-personas/casillarodante_4mts_c.webp',
+      '/uploads/casilla-rodante-4mts-para-4-personas/casillarodante_4mts_d.webp',
+      '/uploads/casilla-rodante-4mts-para-4-personas/casillarodante_4mts_e.webp',
+      '/uploads/casilla-rodante-4mts-para-4-personas/casillarodante_4mts_f.webp',
+      '/uploads/casilla-rodante-4mts-para-4-personas/casillarodante_4mts_g.webp',
+      '/uploads/casilla-rodante-4mts-para-4-personas/casillarodante_4mts_h.webp',
+      '/uploads/casilla-rodante-4mts-para-4-personas/casillarodante_4mts_i.webp',
+      '/uploads/casilla-rodante-4mts-para-4-personas/casillarodante_4mts_j.webp',
+      '/uploads/casilla-rodante-4mts-para-4-personas/casillarodante_4mts_k.webp',
+
     ],
     youtubeVideoId: '', // Reemplazar por el ID real de YouTube
     highlights: [
@@ -364,12 +375,12 @@ export const PRODUCTS: Product[] = [
       { icon: '💧', label: 'Tanque de aguas blancas' },
       { icon: '🚰', label: 'Tanque de aguas grises' }
     ]
-},
-{
-    id: 'modelo-460', // Podés ajustarlo a tu nomenclatura
-    type: 'casas', 
-    name: 'Modelo 4.60m', // Podés actualizar este nombre
-    price: 9600000,
+  },
+  {
+    id: 'modelo-450', // Podés ajustarlo a tu nomenclatura
+    type: 'casas',
+    name: 'Modelo 4.50m', // Podés actualizar este nombre
+    price: 10500000,
     status: 'nuevo',
     year: 2024,
     length: 4.6,
@@ -397,7 +408,7 @@ export const PRODUCTS: Product[] = [
     ],
     youtubeVideoId: '', // Reemplazar por el ID real de YouTube
     highlights: [
-      { icon: '🏕️', text: 'Gran habitabilidad interior por sus 4.60m de largo' },
+      { icon: '🏕️', text: 'Gran habitabilidad interior por sus 4.50m de largo' },
       { icon: '👨‍👩‍👧‍👦', text: 'Comodidad total para 4 personas' }
     ],
     equipment: [
@@ -407,10 +418,10 @@ export const PRODUCTS: Product[] = [
       { icon: '💧', label: 'Tanque de aguas blancas' },
       { icon: '🚰', label: 'Tanque de aguas grises' }
     ]
-},
-{
+  },
+  {
     id: 'modelo-380', // Podés ajustarlo a tu nomenclatura
-    type: 'casas', 
+    type: 'casas',
     name: 'Modelo 3.80m', // Podés actualizar este nombre
     price: 8200000,
     status: 'nuevo',
@@ -450,13 +461,236 @@ export const PRODUCTS: Product[] = [
       { icon: '💧', label: 'Tanque 80L de aguas blancas' },
       { icon: '🚰', label: 'Tanque de aguas grises' }
     ]
-},
+  },
+
+  {
+    id: 'modelo-450-full',
+    type: 'casas',
+    name: 'Casilla Rodante 4.50mts full',
+    price: 18300000,
+    status: 'nuevo',
+    year: 2024, // Agregado para cumplir con la interfaz de TS  nuevooooooooooo
+    length: 4.5,
+    capacity: 4,
+    beds: 0, // Completá con la cantidad de camas reales
+    specLine: '4.50 M · 4 PERS',
+    specGrid: [
+      { label: 'LARGO', value: '4.50 M' },
+      { label: 'CAPACIDAD', value: '4 PERSONAS' },
+      { label: 'BAÑO', value: 'INODORO A GUILLOTINA' }
+    ],
+    shortDesc: 'Casilla rodante modelo 4.50mts full para 4 personas. Unidad completamente homologada y patentada, equipada con frenos eléctricos.',
+    descParas: [
+      'Modelo 4.50mts full diseñado con capacidad para 4 personas. Esta unidad se entrega completamente homologada y patentada, lista para salir a la ruta con total seguridad gracias a sus frenos eléctricos.',
+      'Cuenta con un equipamiento destacado que incluye inodoro a guillotina, un sistema de triple tanque de agua y calefón a gas.'
+    ],
+    images: [
+      '/uploads/casilla_4.50mts_full/4.50mts_premium1.webp',
+      '/uploads/casilla_4.50mts_full/4.50mts_premium2.webp',
+      '/uploads/casilla_4.50mts_full/4.50mts_premium3.webp',
+      '/uploads/casilla_4.50mts_full/4.50mts_premium4.webp',
+      '/uploads/casilla_4.50mts_full/4.50mts_premium5.webp',
+      '/uploads/casilla_4.50mts_full/4.50mts_premium6.webp',
+      '/uploads/casilla_4.50mts_full/4.50mts_premium7.webp',
+      '/uploads/casilla_4.50mts_full/4.50mts_premium8.webp',
+      '/uploads/casilla_4.50mts_full/4.50mts_premium9.webp',
+      '/uploads/casilla_4.50mts_full/4.50mts_premium10.webp',
+      '/uploads/casilla_4.50mts_full/4.50mts_premium11.webp',
+
+    ],
+    youtubeVideoId: '',
+    highlights: [
+      { icon: '👨‍👩‍👧‍👦', text: 'Capacidad para 4 personas' },
+      { icon: '📄', text: 'Homologada y patentada' },
+      { icon: '🛑', text: 'Frenos eléctricos' }
+    ],
+    equipment: [
+      { icon: '🚽', label: 'Inodoro a guillotina' },
+      { icon: '💧', label: 'Triple tanque de agua' },
+      { icon: '🔥', label: 'Calefón a gas' },
+      { icon: '🛑', label: 'Frenos eléctricos' },
+      { icon: '✅', label: 'Homologada y patentada' }
+    ]
+  },
+
+
+  {
+    id: 'modelo-400-full',
+    type: 'casas',
+    name: 'Casilla Rodante 4.00mts Full',
+    price: 17400000,
+    status: 'nuevo',
+    year: 2024, // Requerido por TypeScript nuevooooooooooooooooooooooooooo
+    length: 4.0,
+    capacity: 4,
+    beds: 0, // Completá con la cantidad de camas reales
+    specLine: '4.00 M · 4 PERS',
+    specGrid: [
+      { label: 'LARGO', value: '4.00 M' },
+      { label: 'CAPACIDAD', value: '4 PERSONAS' },
+      { label: 'BAÑO', value: 'INODORO A GUILLOTINA' }
+    ],
+    shortDesc: 'Casilla rodante modelo 4.00mts Full para 4 personas. Unidad completamente homologada y patentada, equipada con frenos eléctricos.',
+    descParas: [
+      'Modelo de 4.00mts Full diseñado con capacidad para 4 personas. Esta unidad se entrega completamente homologada y patentada, lista para salir a la ruta con total seguridad gracias a sus frenos eléctricos.',
+      'Cuenta con un equipamiento destacado que incluye inodoro a guillotina, un sistema de triple tanque de agua y calefón a gas.'
+    ],
+    images: [
+     
+      '/uploads/casilla_4mts_full/casilla-4mts-full-1.jpg',
+      '/uploads/casilla_4mts_full/casilla-4mts-full-2.jpg',
+      '/uploads/casilla_4mts_full/casilla-4mts-full-3.jpg',
+      '/uploads/casilla_4mts_full/casilla-4mts-full-4.jpg',
+      '/uploads/casilla_4mts_full/casilla-4mts-full-5.jpg',
+      '/uploads/casilla_4mts_full/casilla-4mts-full-6.jpg',
+      '/uploads/casilla_4mts_full/casilla-4mts-full-7.jpg',
+      '/uploads/casilla_4mts_full/casilla-4mts-full-8.jpg',
+      '/uploads/casilla_4mts_full/casilla-4mts-full-9.jpg',
+      '/uploads/casilla_4mts_full/casilla-4mts-full-10.jpg',
+      '/uploads/casilla_4mts_full/casilla-4mts-full-11.jpg',
+  
+    ],
+    youtubeVideoId: '',
+    highlights: [
+      { icon: '👨‍👩‍👧‍👦', text: 'Capacidad para 4 personas' },
+      { icon: '📄', text: 'Homologada y patentada' },
+      { icon: '🛑', text: 'Frenos eléctricos' }
+    ],
+    equipment: [
+      { icon: '🚽', label: 'Inodoro a guillotina' },
+      { icon: '💧', label: 'Triple tanque de agua' },
+      { icon: '🔥', label: 'Calefón a gas' },
+      { icon: '🛑', label: 'Frenos eléctricos' },
+      { icon: '✅', label: 'Homologada y patentada' }
+    ]
+  },
+  {
+    id: 'modelo-450-agregados',
+    type: 'casas',
+    name: 'Casilla Rodante 4.50mts con Agregados',
+    price: 13800000,
+    status: 'nuevo',
+    year: 2026,
+    length: 4.5,
+    capacity: 0, // Completar
+    beds: 0, // Completar
+    specLine: '4.50 M',
+    specGrid: [
+      { label: 'LARGO', value: '4.50 M' },
+      { label: 'CALEFÓN', value: 'A GAS 6L' },
+      { label: 'COLCHONES', value: 'TRIPLE DENSIDAD' }
+    ],
+    shortDesc: 'Casilla rodante 4.50mts con agregados: calefón a gas 6L, ventanas especiales y colchones triple densidad.',
+    descParas: [
+      'Casilla rodante de 4.50mts nueva con agregados incluidos: calefón a gas de 6 litros, ventanas especiales y colchones triple densidad.'
+    ],
+    images: [
+      '/uploads/casilla-rodante-4.5mts-con-agregados/casilla-4.5mts-con-agregados-1.jpg',
+      '/uploads/casilla-rodante-4.5mts-con-agregados/casilla-4.5mts-con-agregados-2.jpg',
+      '/uploads/casilla-rodante-4.5mts-con-agregados/casilla-4.5mts-con-agregados-3.jpg',
+      '/uploads/casilla-rodante-4.5mts-con-agregados/casilla-4.5mts-con-agregados-4.jpg',
+      '/uploads/casilla-rodante-4.5mts-con-agregados/casilla-4.5mts-con-agregados-5.jpg',
+      '/uploads/casilla-rodante-4.5mts-con-agregados/casilla-4.5mts-con-agregados-6.jpg',
+      '/uploads/casilla-rodante-4.5mts-con-agregados/casilla-4.5mts-con-agregados-7.jpg',
+      '/uploads/casilla-rodante-4.5mts-con-agregados/casilla-4.5mts-con-agregados-8.jpg',
+      '/uploads/casilla-rodante-4.5mts-con-agregados/casilla-4.5mts-con-agregados-9.jpg',
+      '/uploads/casilla-rodante-4.5mts-con-agregados/casilla-4.5mts-con-agregados-10.jpg',
+      '/uploads/casilla-rodante-4.5mts-con-agregados/casilla-4.5mts-con-agregados-11.jpg'
+    ],
+    youtubeVideoId: '',
+    highlights: [
+      { icon: '🔥', text: 'Calefón a gas 6L' },
+      { icon: '🪟', text: 'Ventanas especiales' },
+      { icon: '🛏️', text: 'Colchones triple densidad' }
+    ],
+    equipment: [
+      { icon: '🔥', label: 'Calefón a gas 6L' },
+      { icon: '🪟', label: 'Ventanas especiales' },
+      { icon: '🛏️', label: 'Colchones triple densidad' }
+    ]
+  },
+  {
+    id: 'mini-casilla-xxl-bano-externo',
+    type: 'casas',
+    name: 'Mini Casilla XXL con Baño Externo',
+    price: 5400000,
+    status: 'nuevo', // Completar ('nuevo' o 'usado')
+    year: 0, // Completar
+    length: 0, // Completar
+    capacity: 0, // Completar
+    beds: 0, // Completar
+    specLine: 'BAÑO EXTERNO',
+    specGrid: [
+      { label: 'MODELO', value: 'MINI CASILLA XXL' },
+      { label: 'BAÑO', value: 'EXTERNO' }
+    ],
+    shortDesc: 'Mini casilla XXL con baño externo.',
+    descParas: [
+      'Mini casilla XXL equipada con baño externo.'
+    ],
+    images: [
+      '/uploads/mini-casilla-XXL-con-baño-externo/mini-casilla-XXL-con-baño-externo-1.jpg',
+      '/uploads/mini-casilla-XXL-con-baño-externo/mini-casilla-XXL-con-baño-externo-2.jpg',
+      '/uploads/mini-casilla-XXL-con-baño-externo/mini-casilla-XXL-con-baño-externo-3.jpg',
+      '/uploads/mini-casilla-XXL-con-baño-externo/mini-casilla-XXL-con-baño-externo-4.jpg',
+      '/uploads/mini-casilla-XXL-con-baño-externo/mini-casilla-XXL-con-baño-externo-5.jpg',
+      '/uploads/mini-casilla-XXL-con-baño-externo/mini-casilla-XXL-con-baño-externo-6.jpg',
+      '/uploads/mini-casilla-XXL-con-baño-externo/mini-casilla-XXL-con-baño-externo-7.jpg',
+      '/uploads/mini-casilla-XXL-con-baño-externo/mini-casilla-XXL-con-baño-externo-8.jpg',
+      '/uploads/mini-casilla-XXL-con-baño-externo/mini-casilla-XXL-con-baño-externo-9.jpg',
+      '/uploads/mini-casilla-XXL-con-baño-externo/mini-casilla-XXL-con-baño-externo-10.jpg'
+    ],
+    youtubeVideoId: '',
+    highlights: [
+      { icon: '🚿', text: 'Baño externo' }
+    ],
+    equipment: [
+      { icon: '🚿', label: 'Baño externo' }
+    ]
+  },
+  {
+    id: 'mini-rodante-bano-externo',
+    type: 'casas',
+    name: 'Mini Rodante con Baño Externo',
+    price: 4300000,
+    status: 'nuevo', // Completar ('nuevo' o 'usado')
+    year: 0, // Completar
+    length: 0, // Completar
+    capacity: 0, // Completar
+    beds: 0, // Completar
+    specLine: 'BAÑO EXTERNO',
+    specGrid: [
+      { label: 'MODELO', value: 'MINI RODANTE' },
+      { label: 'BAÑO', value: 'EXTERNO' }
+    ],
+    shortDesc: 'Mini rodante con baño externo.',
+    descParas: [
+      'Mini rodante equipada con baño externo.'
+    ],
+    images: [
+      '/uploads/mini-rodante-con-baño-externo/mini-rodante-con-baño-externo-1.jpg',
+      '/uploads/mini-rodante-con-baño-externo/mini-rodante-con-baño-externo-2.jpg',
+      '/uploads/mini-rodante-con-baño-externo/mini-rodante-con-baño-externo-3.jpg',
+      '/uploads/mini-rodante-con-baño-externo/mini-rodante-con-baño-externo-4.jpg',
+      '/uploads/mini-rodante-con-baño-externo/mini-rodante-con-baño-externo-5.jpg',
+      '/uploads/mini-rodante-con-baño-externo/mini-rodante-con-baño-externo-6.jpg',
+      '/uploads/mini-rodante-con-baño-externo/mini-rodante-con-baño-externo-7.jpg',
+      '/uploads/mini-rodante-con-baño-externo/mini-rodante-con-baño-externo-8.jpg',
+    ],
+    youtubeVideoId: '',
+    highlights: [
+      { icon: '🚿', text: 'Baño externo' }
+    ],
+    equipment: [
+      { icon: '🚿', label: 'Baño externo' }
+    ]
+  },
 
   {
     id: 'foodtruck-300',
     type: 'food',
     name: 'Food Truck 3.00m',
-    price: 6800000,
+    price: 7800000,
     status: 'nuevo',
     year: 2024,
     length: 3.0,
@@ -483,12 +717,12 @@ export const PRODUCTS: Product[] = [
       { icon: '📏', text: 'Dimensiones: 3.00m x 2.00m x 1.90m' }
     ],
     equipment: [] // Vacío para no incluir datos irreales
-},
-{
+  },
+  {
     id: 'foodtruck-480',
     type: 'food',
     name: 'Food Truck 4.80m',
-    price: 10500000,
+    price: 11200000,
     status: 'nuevo',
     year: 2024,
     length: 4.8,
@@ -517,13 +751,13 @@ export const PRODUCTS: Product[] = [
     highlights: [
       { icon: '📏', text: 'Dimensiones: 4.80m x 2.00m x 1.90m' }
     ],
-    equipment: [] 
-},
-{
+    equipment: []
+  },
+  {
     id: 'foodtruck-400',
     type: 'food',
     name: 'Food Truck 4.00m',
-    price: 8500000,
+    price: 9000000,
     status: 'nuevo',
     year: 2024, // Asumo 2024 por los anteriores, modificalo si es distinto
     length: 4.0,
@@ -551,13 +785,13 @@ export const PRODUCTS: Product[] = [
     highlights: [
       { icon: '📏', text: 'Dimensiones: 4.00m x 1.96m x 1.88m' }
     ],
-    equipment: [] 
-},
-{
+    equipment: []
+  },
+  {
     id: 'foodtruck-480-196',
     type: 'food',
-    name: 'Food Truck 4.80m',
-    price: 11200000,
+    name: 'Food Truck 4.80m con baño',
+    price: 11900000,
     status: 'nuevo',
     year: 2024,
     length: 4.8,
@@ -583,15 +817,134 @@ export const PRODUCTS: Product[] = [
     highlights: [
       { icon: '📏', text: 'Dimensiones: 4.80m x 1.96m x 1.88m' }
     ],
-    equipment: [] 
-}
-  
+    equipment: []
+  },
+  {
+    id: 'food-truck-4mts-bano',
+    type: 'food', // Completar (ej. 'foodtrucks' según tu catálogo)
+    name: 'Food Truck 4mts con Baño',
+    price: 9700000,
+    status: 'nuevo',
+    year: 2026,
+    length: 4.0,
+    capacity: 0, // Completar
+    beds: 0,
+    specLine: '4.00 M · CON BAÑO',
+    specGrid: [
+      { label: 'LARGO', value: '4.00 M' },
+      { label: 'BAÑO', value: 'CON BAÑO' },
+      { label: 'INCLUYE', value: 'INODORO QUÍMICO DE REGALO' }
+    ],
+    shortDesc: 'Food truck de 4mts nuevo con baño. Incluye inodoro químico de regalo.',
+    descParas: [
+      'Food truck de 4mts nuevo equipado con baño. Incluye inodoro químico de regalo.'
+    ],
+    images: [
+      '/uploads/food-truck-4mts-con-baño/Food-truck-4mts-con-baño-2.jpg',
+      '/uploads/food-truck-4mts-con-baño/Food-truck-4mts-con-baño-1.jpg',
+      '/uploads/food-truck-4mts-con-baño/Food-truck-4mts-con-baño-3.jpg',
+      '/uploads/food-truck-4mts-con-baño/Food-truck-4mts-con-baño-4.jpg',
+      '/uploads/food-truck-4mts-con-baño/Food-truck-4mts-con-baño-5.jpg',
+      '/uploads/food-truck-4mts-con-baño/Food-truck-4mts-con-baño-6.jpg',
+      '/uploads/food-truck-4mts-con-baño/Food-truck-4mts-con-baño-7.jpg',
+      '/uploads/food-truck-4mts-con-baño/Food-truck-4mts-con-baño-8.jpg',
+      '/uploads/food-truck-4mts-con-baño/Food-truck-4mts-con-baño-9.jpg',
+      '/uploads/food-truck-4mts-con-baño/Food-truck-4mts-con-baño-10.jpg',
+    ],
+    youtubeVideoId: '',
+    highlights: [
+      { icon: '🚿', text: 'Con baño' },
+      { icon: '🚽', text: 'Inodoro químico de regalo' }
+    ],
+    equipment: [
+      { icon: '🚿', label: 'Baño' },
+      { icon: '🚽', label: 'Inodoro químico de regalo' }
+    ]
+  },
+  {
+    id: 'food-truck-6mts-doble-eje',
+    type: 'food', // Completar (ej. 'foodtrucks' según tu catálogo)
+    name: 'Food Truck 6mts Doble Eje',
+    price: 14000000,
+    status: 'nuevo',
+    year: 2026,
+    length: 6.0,
+    capacity: 0, // Completar
+    beds: 0,
+    specLine: '6.00 M · DOBLE EJE',
+    specGrid: [
+      { label: 'LARGO', value: '6.00 M' },
+      { label: 'EJES', value: 'DOBLE EJE' }
+    ],
+    shortDesc: 'Food truck de 6mts doble eje nuevo.',
+    descParas: [
+      'Food truck de 6mts doble eje, unidad nueva.'
+    ],
+    images: [
+     '/uploads/Food-Truck-6.00mts-doble-eje/Food-Truck-6.00mts-doble-eje-1.jpg',
+     '/uploads/Food-Truck-6.00mts-doble-eje/Food-Truck-6.00mts-doble-eje-2.jpg',
+     '/uploads/Food-Truck-6.00mts-doble-eje/Food-Truck-6.00mts-doble-eje-3.jpg',
+     '/uploads/Food-Truck-6.00mts-doble-eje/Food-Truck-6.00mts-doble-eje-4.jpg',
+     '/uploads/Food-Truck-6.00mts-doble-eje/Food-Truck-6.00mts-doble-eje-5.jpg',
+     '/uploads/Food-Truck-6.00mts-doble-eje/Food-Truck-6.00mts-doble-eje-6.jpg',
+     '/uploads/Food-Truck-6.00mts-doble-eje/Food-Truck-6.00mts-doble-eje-7.jpg',
+     '/uploads/Food-Truck-6.00mts-doble-eje/Food-Truck-6.00mts-doble-eje-8.jpg',
+     
+    ],
+    youtubeVideoId: '',
+    highlights: [
+      { icon: '🛞', text: 'Doble eje' }
+    ],
+    equipment: [
+      { icon: '🛞', label: 'Doble eje' }
+    ]
+  },
+  {
+    id: 'food-truck-5mts-full-naranja',
+    type: 'food', // Completar (ej. 'foodtrucks' según tu catálogo)
+    name: 'Food Truck 5mts Full Naranja',
+    price: 13500000,
+    status: 'nuevo',
+    year: 2026,
+    length: 5.0,
+    capacity: 0, // Completar
+    beds: 0,
+    specLine: '5.00 M · FULL NARANJA',
+    specGrid: [
+      { label: 'LARGO', value: '5.00 M' },
+      { label: 'REVESTIMIENTO', value: 'CHAPA BRASILEÑA ACM' },
+      { label: 'COLOR', value: 'NARANJA' }
+    ],
+    shortDesc: 'Food truck de 5mts full naranja nuevo con chapa brasileña ACM.',
+    descParas: [
+      'Food truck de 5mts full naranja nuevo, construido con chapa brasileña ACM.'
+    ],
+    images: [
+       '/uploads/Food-truck-5mts-naranja-full/Food-truck-5mts-naranja-full-1.jpg',
+      '/uploads/Food-truck-5mts-naranja-full/Food-truck-5mts-naranja-full-2.jpg',
+      '/uploads/Food-truck-5mts-naranja-full/Food-truck-5mts-naranja-full-3.jpg',
+      '/uploads/Food-truck-5mts-naranja-full/Food-truck-5mts-naranja-full-4.jpg',
+      '/uploads/Food-truck-5mts-naranja-full/Food-truck-5mts-naranja-full-5.jpg',
+      '/uploads/Food-truck-5mts-naranja-full/Food-truck-5mts-naranja-full-6.jpg',
+      '/uploads/Food-truck-5mts-naranja-full/Food-truck-5mts-naranja-full-7.jpg',
+      '/uploads/Food-truck-5mts-naranja-full/Food-truck-5mts-naranja-full-8.jpg',
+    ],
+    youtubeVideoId: '',
+    highlights: [
+      { icon: '🛡️', text: 'Chapa brasileña ACM' },
+      { icon: '🟠', text: 'Full naranja' }
+    ],
+    equipment: [
+      { icon: '🛡️', label: 'Chapa brasileña ACM' }
+    ]
+  }
+
 ];
 
 
 
 export const FAQS = [
-  
+
   {
     q: '¿Se puede financiar?',
     a: 'Sí. Podés pagar en 3 cuotas sin interés con tarjeta de crédito.'

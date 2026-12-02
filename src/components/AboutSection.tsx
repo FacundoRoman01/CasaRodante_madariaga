@@ -156,7 +156,7 @@ export const AboutSection: React.FC = () => {
             >
               <p className="font-mono text-5xl sm:text-6xl font-extrabold text-[#C97F1E] tracking-tight">
                 {/* ACÁ SE APLICA EL CONTADOR ANIMADO */}
-                <AnimatedCounter to={20} prefix="+" duration={2} />
+                <AnimatedCounter to={6} prefix="+" duration={2} />
               </p>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8A8175] font-bold mt-2">
                 AÑOS EN EL RUBRO
@@ -171,7 +171,7 @@ export const AboutSection: React.FC = () => {
             >
               <p className="font-mono text-5xl sm:text-6xl font-extrabold text-[#C97F1E] tracking-tight">
                 {/* ACÁ SE APLICA EL CONTADOR ANIMADO */}
-                <AnimatedCounter to={50} prefix="+" duration={2.5} />
+                <AnimatedCounter to={100} prefix="+" duration={2.5} />
               </p>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8A8175] font-bold mt-2">
                 UNIDADES ENTREGADAS

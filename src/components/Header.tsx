@@ -33,7 +33,7 @@ export const Header: React.FC = () => {
     { name: 'Casillas Rodantes', path: '/catalogo?tipo=casas' },
     { name: 'Food Trucks', path: '/catalogo?tipo=food' },
     { name: 'Nosotros', path: '/#nosotros' },
-    { name: 'FAQ', path: '/#faq' },
+    { name: 'Preguntas Frecuentes', path: '/#faq' },
   ];
 
   // Función para manejar los clics, el scroll suave Y LA ANALÍTICA

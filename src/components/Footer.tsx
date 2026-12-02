@@ -33,11 +33,11 @@ export const Footer: React.FC = () => {
                 Food Trucks Comercial
               </Link>
             </li>
-            <li>
-              <Link to="/" className="hover:text-[#F0A845] transition-colors">
+            {/* <li>
+              <Link to="/#nosotros" className="hover:text-[#F0A845] transition-colors">
                 Nuestra Historia & Taller
               </Link>
-            </li>
+            </li> */}
           </ul>
         </div>
 
